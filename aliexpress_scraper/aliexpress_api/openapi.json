@@ -1,0 +1,194 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Quark AliExpress Retail & Dropshipping Intelligence API",
+    "description": "Enterprise-grade real-time AliExpress.com product, discount, sold count, store rating, and shipping promo intelligence API with Playwright extraction, SQLite WAL caching, and multi-format exports.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "QuarkSol API Support",
+      "url": "https://quarksol.org",
+      "email": "support@quarksol.org"
+    },
+    "termsOfService": "https://quarksol.org/terms",
+    "license": {
+      "name": "Commercial API License",
+      "url": "https://quarksol.org/license"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://apistudio.quarksol.org/v2/services/ecommerce/aliexpress_api",
+      "description": "Production QuarkAPI Studio Gateway (RapidAPI Target URL)"
+    },
+    {
+      "url": "http://localhost:8080",
+      "description": "Local Development Server"
+    }
+  ],
+  "paths": {
+    "/health_check": {
+      "get": {
+        "tags": ["System"],
+        "summary": "System Health & Cluster Diagnostics",
+        "description": "Verifies Playwright scraper connectivity, SQLite WAL storage, supported categories, and total indexed AliExpress products.",
+        "operationId": "health_check_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HealthCheckResponse" } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["System"],
+        "summary": "System Health & Cluster Diagnostics (POST)",
+        "operationId": "health_check_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HealthCheckResponse" } } }
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "tags": ["Product Intelligence"],
+        "summary": "Universal AliExpress Product & Deals Search Hub",
+        "description": "Master endpoint supporting keyword discovery, category filter, free_shipping, discounted_only, min_rating, and live scraping fallback.",
+        "operationId": "search_products_get",
+        "parameters": [
+          { "name": "query", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "free_shipping", "in": "query", "required": false, "schema": { "type": "boolean", "default": false } },
+          { "name": "discounted_only", "in": "query", "required": false, "schema": { "type": "boolean", "default": false } },
+          { "name": "min_rating", "in": "query", "required": false, "schema": { "type": "number" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 10 } },
+          { "name": "offset", "in": "query", "required": false, "schema": { "type": "integer", "default": 0 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SearchResponse" } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Product Intelligence"],
+        "summary": "Universal AliExpress Product Search (POST)",
+        "operationId": "search_products_post",
+        "requestBody": {
+          "required": false,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SearchRequestBody" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SearchResponse" } } }
+          }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "tags": ["Product Catalog"],
+        "summary": "Direct Paginated AliExpress Catalog Feed",
+        "operationId": "get_products_feed",
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 50 } },
+          { "name": "offset", "in": "query", "required": false, "schema": { "type": "integer", "default": 0 } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductsFeedResponse" } } }
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": ["Taxonomy"],
+        "summary": "Supported AliExpress Categories & Filters",
+        "operationId": "get_categories_taxonomy",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CategoriesResponse" } } }
+          }
+        }
+      }
+    },
+    "/export": {
+      "get": {
+        "tags": ["Data Export"],
+        "summary": "Export Filtered AliExpress Dataset (Excel, CSV, JSON)",
+        "operationId": "export_dataset",
+        "parameters": [
+          { "name": "format", "in": "query", "required": false, "schema": { "type": "string", "enum": ["excel", "xlsx", "csv", "json"], "default": "excel" } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 100 } }
+        ],
+        "responses": {
+          "200": { "description": "Binary spreadsheet or data file download" }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Live System Statistics & Telemetry",
+        "operationId": "get_live_stats",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/StatsResponse" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthCheckResponse": { "type": "object", "properties": { "status": { "type": "string" }, "extracted": { "type": "object" } } },
+      "SearchRequestBody": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "example": "laptops" },
+          "category": { "type": "string", "example": "Electronics" },
+          "free_shipping": { "type": "boolean", "example": false },
+          "discounted_only": { "type": "boolean", "example": false },
+          "min_rating": { "type": "number", "example": 4.5 },
+          "limit": { "type": "integer", "example": 10 },
+          "offset": { "type": "integer", "example": 0 }
+        }
+      },
+      "AliExpressProduct": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "item_id": { "type": "string" },
+          "title": { "type": "string" },
+          "price": { "type": "string" },
+          "original_price": { "type": "string" },
+          "discount": { "type": "string" },
+          "sold": { "type": "string" },
+          "rating": { "type": "string" },
+          "shipping_promo": { "type": "string" },
+          "store": { "type": "string" },
+          "category": { "type": "string" },
+          "url": { "type": "string" },
+          "image_url": { "type": "string" },
+          "scraped_at": { "type": "string" }
+        }
+      },
+      "SearchResponse": { "type": "object", "properties": { "status": { "type": "string" }, "extracted": { "type": "object" } } },
+      "ProductsFeedResponse": { "type": "object", "properties": { "status": { "type": "string" }, "count": { "type": "integer" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/AliExpressProduct" } } } },
+      "CategoriesResponse": { "type": "object", "properties": { "status": { "type": "string" }, "total_categories": { "type": "integer" }, "categories": { "type": "array", "items": { "type": "string" } } } },
+      "StatsResponse": { "type": "object", "properties": { "status": { "type": "string" }, "data": { "type": "object" } } }
+    }
+  }
+}

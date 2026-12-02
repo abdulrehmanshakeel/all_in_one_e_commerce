@@ -1,0 +1,70 @@
+{
+  "title": "Etsy Handmade & Vintage Marketplace Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search Keyword",
+      "type": "string",
+      "description": "Keyword to search on Etsy.com (e.g. 'laptops', 'silver ring', 'wall art').",
+      "editor": "textfield",
+      "prefill": "laptops"
+    },
+    "category": {
+      "title": "Listing Category",
+      "type": "string",
+      "description": "Filter by product category or select 'All'.",
+      "editor": "select",
+      "enum": [
+        "All",
+        "Handmade & Tech",
+        "Jewelry & Rings",
+        "Home Decor",
+        "Vintage Finds",
+        "Custom Gifts",
+        "Digital Downloads",
+        "Apparel & Bags"
+      ],
+      "default": "All"
+    },
+    "badge": {
+      "title": "Badge Filter",
+      "type": "string",
+      "description": "Filter by Etsy badge ('All', 'Bestseller', 'Star Seller', 'Free shipping').",
+      "editor": "select",
+      "enum": ["All", "Bestseller", "Star Seller", "Free shipping", "Etsy's Pick"],
+      "default": "All"
+    },
+    "free_shipping": {
+      "title": "Free Shipping Only",
+      "type": "boolean",
+      "description": "Filter listings with Free shipping badge.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "bestseller_only": {
+      "title": "Bestsellers Only",
+      "type": "boolean",
+      "description": "Filter listings marked Bestseller.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "format": {
+      "title": "Export Format",
+      "type": "string",
+      "description": "Select export dataset format.",
+      "editor": "select",
+      "enum": ["json", "excel", "csv"],
+      "default": "json"
+    },
+    "limit": {
+      "title": "Maximum Listings",
+      "type": "integer",
+      "description": "Maximum number of listings to return (1 to 200).",
+      "editor": "number",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 200
+    }
+  }
+}

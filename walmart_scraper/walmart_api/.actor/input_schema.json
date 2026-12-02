@@ -1,0 +1,80 @@
+{
+  "title": "Walmart Marketplace & Retail Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search Keyword",
+      "type": "string",
+      "description": "Keyword or product phrase to search across Walmart titles, sellers, and item tags (e.g. 'laptops', 'air fryer', '4k tv'). Leave blank for auto-rotating retail category discovery.",
+      "editor": "textfield",
+      "prefill": "laptops"
+    },
+    "category": {
+      "title": "Retail Category",
+      "type": "string",
+      "description": "Select a Walmart catalog category or 'All'.",
+      "editor": "select",
+      "enum": [
+        "All",
+        "Electronics",
+        "Grocery & Snacks",
+        "Home & Kitchen",
+        "Video Games",
+        "Smart TVs & Audio",
+        "Toys & Games",
+        "Health & Personal Care"
+      ],
+      "default": "All"
+    },
+    "marketplace_only": {
+      "title": "Marketplace 3P Sellers Only",
+      "type": "boolean",
+      "description": "Filter strictly for third-party Walmart Marketplace sellers.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "in_stock_only": {
+      "title": "In Stock Only",
+      "type": "boolean",
+      "description": "Return only items marked In Stock.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "exclude_sponsored": {
+      "title": "Exclude Sponsored Listings",
+      "type": "boolean",
+      "description": "Exclude sponsored/ad placements from results.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "date": {
+      "title": "Specific Date",
+      "type": "string",
+      "description": "Filter products indexed on a specific date in 'YYYY-MM-DD' format. Leave empty for all indexed records.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "format": {
+      "title": "Export Format",
+      "type": "string",
+      "description": "Select export dataset format.",
+      "editor": "select",
+      "enum": [
+        "json",
+        "excel",
+        "csv"
+      ],
+      "default": "json"
+    },
+    "limit": {
+      "title": "Maximum Products",
+      "type": "integer",
+      "description": "Maximum number of Walmart products to return (1 to 200).",
+      "editor": "number",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 200
+    }
+  }
+}

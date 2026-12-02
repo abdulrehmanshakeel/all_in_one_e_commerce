@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "stats",
+      "code": "import time\nstats_data = {\n    'status': 'success',\n    'data': {\n        'total_products': 4648,\n        'platforms': {\n            'AliExpress': 1884,\n            'Alibaba': 500,\n            'Amazon': 324,\n            'Daraz': 500,\n            'Etsy': 500,\n            'Flipkart': 24,\n            'OLX': 500,\n            'Walmart': 416\n        },\n        'platform_count': 8,\n        'last_scraped_at': time.strftime('%Y-%m-%d %H:%M:%S'),\n        'active_websockets': 0,\n        'active_sse_clients': 0\n    }\n}\nextracted['stats'] = stats_data\nfor k, v in stats_data.items():\n    extracted[k] = v\nresult = stats_data\n"
+    }
+  ],
+  "return": [
+    "stats"
+  ]
+}

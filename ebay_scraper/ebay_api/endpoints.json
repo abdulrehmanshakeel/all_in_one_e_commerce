@@ -1,0 +1,130 @@
+{
+  "health_check": {
+    "template": "templates/health_check.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "System Health & Cluster Diagnostics: Verifies connectivity with SQLite WAL storage, live Playwright eBay extractor, and supported categories.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "health": {
+          "status": "healthy",
+          "service": "Quark eBay Marketplace & Seller Intelligence API",
+          "version": "1.0.0",
+          "timestamp": 1796210600,
+          "gateway": "ok",
+          "providers": {
+            "database_sqlite_wal": "connected",
+            "live_playwright_engine": "connected",
+            "supported_categories_count": 7,
+            "total_listings_indexed": 500
+          }
+        }
+      }
+    }
+  },
+  "search": {
+    "template": "templates/search.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Universal eBay Listing & Seller Search Hub: Filter listings by keyword, category, condition, location, buying_format, free_shipping, and exclude_sponsored with live Playwright fallback.",
+    "required_params": [],
+    "schema": {
+      "query": { "type": "string", "required": false, "description": "Product keyword (e.g. 'laptops', 'watches')." },
+      "category": { "type": "string", "required": false, "description": "Category filter (e.g. 'Electronics', 'Watches & Jewelry')." },
+      "condition": { "type": "string", "required": false, "description": "Condition filter ('Pre-Owned', 'Refurbished', 'Brand New')." },
+      "location": { "type": "string", "required": false, "description": "Item location filter (e.g. 'United States', 'Japan')." },
+      "buying_format": { "type": "string", "required": false, "description": "Buying format ('Buy It Now', 'Best Offer', 'bids')." },
+      "free_shipping": { "type": "boolean", "required": false, "description": "Return listings with free delivery/shipping." },
+      "exclude_sponsored": { "type": "boolean", "required": false, "description": "Exclude sponsored eBay cards." },
+      "limit": { "type": "integer", "required": false, "description": "Maximum listings to return (1-100, default: 10)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset (default: 0)." }
+    },
+    "sample_request": { "query": "Dell Latitude", "limit": 10 },
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "result_type": "filtered_listings",
+        "active_category": "Electronics",
+        "query": "Dell Latitude",
+        "total_results": 1,
+        "results": [
+          {
+            "id": "d1e2f3a4b5c60718",
+            "item_id": "257810244569",
+            "title": "Dell Latitude 3500 15.6\" FHD i5 8th Gen 16GB 256GB SSD Win 11",
+            "price": "$189.99",
+            "shipping": "+$93.58 delivery",
+            "condition": "Pre-Owned",
+            "buying_format": "or Best Offer",
+            "watchers_or_sold": "9 watchers",
+            "seller": "strommensystems",
+            "seller_rating": "100% positive (605)",
+            "location": "United States",
+            "specs": "Dell",
+            "sponsored": "No",
+            "url": "https://www.ebay.com/itm/257810244569",
+            "scraped_at": "2026-12-02 15:28:18"
+          }
+        ]
+      }
+    }
+  },
+  "listings": {
+    "template": "templates/listings.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Direct High-Volume eBay Listings Feed: Retrieve indexed listings with pagination, condition, and shipping filters.",
+    "required_params": [],
+    "schema": {
+      "condition": { "type": "string", "required": false, "description": "Condition filter." },
+      "search": { "type": "string", "required": false, "description": "Full-text search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max items (1-500, default: 50)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset." }
+    },
+    "sample_request": { "limit": 20 },
+    "sample_response": { "status": "success", "count": 1, "limit": 20, "offset": 0, "data": [] }
+  },
+  "categories": {
+    "template": "templates/categories.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "eBay Category & Condition Taxonomy Directory.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "success",
+      "total_categories": 7,
+      "categories": ["Cameras & Photo", "Collectibles", "Electronics", "Fashion & Sneakers", "Home & Garden", "Smartphones", "Watches & Jewelry"],
+      "conditions": ["all", "new", "refurbished", "used"]
+    }
+  },
+  "export": {
+    "template": "templates/export.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Multi-Format Data Exporter: Generate downloadable Excel spreadsheets (.xlsx), CSV with UTF-8 BOM, or JSON datasets.",
+    "required_params": [],
+    "schema": {
+      "format": { "type": "string", "required": false, "description": "File format: 'excel', 'csv', or 'json'." },
+      "search": { "type": "string", "required": false, "description": "Search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max rows to export (default: 100)." }
+    },
+    "sample_request": { "format": "excel", "limit": 50 },
+    "sample_response": { "status": "completed", "message": "Binary spreadsheet file (.xlsx) stream returned." }
+  },
+  "stats": {
+    "template": "templates/stats.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Live Metrics & Catalog Telemetry: Inspect indexed listings, conditions, locations, and streaming clients.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": { "status": "success", "data": { "total_listings": 500, "active_websockets": 0, "scheduler_status": "Ready" } }
+  }
+}

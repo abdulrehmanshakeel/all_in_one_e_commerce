@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eBayRadar — Real-Time Marketplace Listings & Seller Stream</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ticker-wrapper">
+        <div class="ticker-badge">EBAY LIVE</div>
+        <div class="ticker-content" id="tickerContent">Waiting for live eBay listing stream...</div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-icon">eB</div>
+                <div>
+                    <h1>eBayRadar <span class="badge-live">LIVE</span></h1>
+                    <p class="subtitle">Real-Time eBay Pricing, Shipping, Condition, Seller Ratings & WebSocket Streaming</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="status-chip" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-label">Connecting...</span>
+                </div>
+                <button id="scrapeBtn" class="btn-primary" onclick="triggerScrape()">
+                    <span class="btn-text">Scrape Now</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="stats-row">
+            <div class="stat-card">
+                <div class="stat-title">Total Listings Indexed</div>
+                <div class="stat-value" id="statTotal">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Condition Types</div>
+                <div class="stat-value" id="statConditions">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Live WebSocket Clients</div>
+                <div class="stat-value" id="statClients">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Engine Status</div>
+                <div class="stat-value text-accent" id="statCrawlerStatus">Ready</div>
+            </div>
+        </section>
+
+        <section class="controls-panel">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search eBay listings, sellers, specs, locations..." oninput="handleSearch()">
+            </div>
+
+            <div class="filter-group">
+                <label class="control-label">Condition:</label>
+                <div class="pill-scroll" id="conditionFilters">
+                    <button class="filter-pill active" onclick="setConditionFilter('all', this)">All Conditions</button>
+                    <button class="filter-pill" onclick="setConditionFilter('Pre-Owned', this)">Pre-Owned</button>
+                    <button class="filter-pill" onclick="setConditionFilter('Refurbished', this)">Refurbished</button>
+                    <button class="filter-pill" onclick="setConditionFilter('Brand New', this)">Brand New</button>
+                </div>
+            </div>
+        </section>
+
+        <main class="feed-section">
+            <div class="feed-header">
+                <h2>Indexed eBay Catalog <span id="feedCount" class="feed-count">0 items</span></h2>
+                <div class="feed-actions">
+                    <button class="btn-secondary" onclick="loadListingsFromApi()">Refresh List</button>
+                </div>
+            </div>
+
+            <div class="news-grid" id="listingGrid">
+                <div class="loading-placeholder">Loading eBay listing catalog...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

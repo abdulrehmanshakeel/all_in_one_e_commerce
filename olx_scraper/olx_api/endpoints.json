@@ -1,0 +1,123 @@
+{
+  "health_check": {
+    "template": "templates/health_check.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "System Health & Cluster Diagnostics: Verifies connectivity with SQLite WAL storage, live Playwright OLX extractor, and supported categories.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "health": {
+          "status": "healthy",
+          "service": "Quark OLX Pakistan Classifieds & Ads Intelligence API",
+          "version": "1.0.0",
+          "timestamp": 1796211800,
+          "gateway": "ok",
+          "providers": {
+            "database_sqlite_wal": "connected",
+            "live_playwright_engine": "connected",
+            "supported_categories_count": 7,
+            "total_ads_indexed": 500
+          }
+        }
+      }
+    }
+  },
+  "search": {
+    "template": "templates/search.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Universal OLX Classifieds & Location Search Hub: Filter PKR classifieds ads by keyword, category, city, condition, and featured_only with live Playwright fallback.",
+    "required_params": [],
+    "schema": {
+      "query": { "type": "string", "required": false, "description": "Ad keyword (e.g. 'laptops', 'iphone', 'civic')." },
+      "category": { "type": "string", "required": false, "description": "Category filter (e.g. 'Electronics & Computers', 'Vehicles & Cars')." },
+      "city": { "type": "string", "required": false, "description": "City or area filter (e.g. 'Karachi', 'Lahore', 'Islamabad')." },
+      "condition": { "type": "string", "required": false, "description": "Condition filter ('New', 'Used')." },
+      "featured_only": { "type": "boolean", "required": false, "description": "Return Featured ads only." },
+      "limit": { "type": "integer", "required": false, "description": "Maximum ads to return (1-100, default: 10)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset (default: 0)." }
+    },
+    "sample_request": { "query": "Hp Pro Book", "city": "Karachi", "limit": 10 },
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "result_type": "filtered_ads",
+        "active_category": "Electronics & Computers",
+        "city_filter": "Karachi",
+        "query": "Hp Pro Book",
+        "total_results": 1,
+        "results": [
+          {
+            "id": "a9b8c7d6e5f40123",
+            "ad_id": "1122019210",
+            "title": "Hp Pro Book 650 i5 8th gen 16/512gb",
+            "price": "Rs 65,000",
+            "location": "Shahra-e-Faisal, Karachi",
+            "posted_at": "4 days ago",
+            "featured": "Yes",
+            "url": "https://www.olx.com.pk/item/hp-pro-book-650-i5-8th-gen-16512gb-iid-1122019210",
+            "scraped_at": "2026-12-01 16:36:51"
+          }
+        ]
+      }
+    }
+  },
+  "ads": {
+    "template": "templates/ads.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Direct High-Volume OLX Classifieds Feed: Retrieve indexed ads with pagination and city filters.",
+    "required_params": [],
+    "schema": {
+      "city": { "type": "string", "required": false, "description": "City filter." },
+      "search": { "type": "string", "required": false, "description": "Full-text search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max items (1-500, default: 50)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset." }
+    },
+    "sample_request": { "limit": 20 },
+    "sample_response": { "status": "success", "count": 1, "limit": 20, "offset": 0, "data": [] }
+  },
+  "categories": {
+    "template": "templates/categories.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "OLX Category & Pakistan City Taxonomy Directory.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "success",
+      "total_categories": 7,
+      "categories": ["Electronics & Computers", "Furniture & Home", "Jobs & Services", "Mobile Phones", "Motorcycles", "Property & Houses", "Vehicles & Cars"],
+      "cities": ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta"]
+    }
+  },
+  "export": {
+    "template": "templates/export.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Multi-Format Data Exporter: Generate downloadable Excel spreadsheets (.xlsx), CSV with UTF-8 BOM, or JSON datasets.",
+    "required_params": [],
+    "schema": {
+      "format": { "type": "string", "required": false, "description": "File format: 'excel', 'csv', or 'json'." },
+      "search": { "type": "string", "required": false, "description": "Search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max rows to export (default: 100)." }
+    },
+    "sample_request": { "format": "excel", "limit": 50 },
+    "sample_response": { "status": "completed", "message": "Binary spreadsheet file (.xlsx) stream returned." }
+  },
+  "stats": {
+    "template": "templates/stats.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Live Metrics & Classifieds Telemetry: Inspect indexed ads, featured counts, top cities, and streaming clients.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": { "status": "success", "data": { "total_ads": 500, "active_websockets": 0, "scheduler_status": "Ready" } }
+  }
+}

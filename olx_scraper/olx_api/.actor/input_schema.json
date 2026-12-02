@@ -1,0 +1,62 @@
+{
+  "title": "OLX Pakistan Classifieds & Ads Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search Keyword",
+      "type": "string",
+      "description": "Keyword to search on OLX.com.pk (e.g. 'laptops', 'iphone', 'cars').",
+      "editor": "textfield",
+      "prefill": "laptops"
+    },
+    "category": {
+      "title": "Classifieds Category",
+      "type": "string",
+      "description": "Filter by category or select 'All'.",
+      "editor": "select",
+      "enum": [
+        "All",
+        "Electronics & Computers",
+        "Mobile Phones",
+        "Vehicles & Cars",
+        "Motorcycles",
+        "Property & Houses",
+        "Furniture & Home",
+        "Jobs & Services"
+      ],
+      "default": "All"
+    },
+    "city": {
+      "title": "City / Location",
+      "type": "string",
+      "description": "Filter by city (e.g. 'Karachi', 'Lahore', 'Islamabad', 'Rawalpindi') or 'All'.",
+      "editor": "textfield",
+      "prefill": "All"
+    },
+    "featured_only": {
+      "title": "Featured Ads Only",
+      "type": "boolean",
+      "description": "Return Featured ads only.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "format": {
+      "title": "Export Format",
+      "type": "string",
+      "description": "Select export dataset format.",
+      "editor": "select",
+      "enum": ["json", "excel", "csv"],
+      "default": "json"
+    },
+    "limit": {
+      "title": "Maximum Ads",
+      "type": "integer",
+      "description": "Maximum number of ads to return (1 to 200).",
+      "editor": "number",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 200
+    }
+  }
+}

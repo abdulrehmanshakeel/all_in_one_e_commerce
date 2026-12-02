@@ -1,0 +1,146 @@
+{
+    "health_check": {
+        "template": "templates/health_check.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "System Health & Cluster Diagnostics: Verifies SQLite WAL storage, live broadcaster, multi-platform Playwright adapters, and indexed product counts across 8 e-commerce platforms.",
+        "required_params": [],
+        "schema": {},
+        "sample_request": {},
+        "sample_response": {
+            "status": "completed",
+            "extracted": {
+                "health": {
+                    "status": "healthy",
+                    "service": "Quark Combined Multi-Platform E-Commerce Intelligence API",
+                    "version": "1.0.0",
+                    "timestamp": 1796212752,
+                    "gateway": "ok",
+                    "providers": {
+                        "database_sqlite_wal": "connected",
+                        "live_broadcaster": "connected",
+                        "supported_platforms_count": 8,
+                        "total_products_indexed": 4648
+                    }
+                }
+            }
+        }
+    },
+    "search": {
+        "template": "templates/search.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "Universal Cross-Marketplace Search: Query normalized product data across Amazon, Walmart, AliExpress, Daraz, Flipkart, OLX, Alibaba, and Etsy with platform, category, seller, location, and minimum rating filters.",
+        "required_params": [],
+        "schema": {
+            "query": { "type": "string", "required": false, "description": "Keyword across product titles, sellers, platforms, and tags." },
+            "platform": { "type": "string", "required": false, "description": "Platform filter ('Amazon', 'Walmart', 'AliExpress', 'Daraz', 'Flipkart', 'OLX', 'Alibaba', 'Etsy')." },
+            "category": { "type": "string", "required": false, "description": "Category filter." },
+            "seller": { "type": "string", "required": false, "description": "Filter by seller or brand name." },
+            "location": { "type": "string", "required": false, "description": "Filter by seller country or city." },
+            "min_rating": { "type": "number", "required": false, "description": "Minimum star rating filter." },
+            "date": { "type": "string", "required": false, "description": "Filter scraped date ('YYYY-MM-DD')." },
+            "limit": { "type": "integer", "required": false, "description": "Max products returned (1-200, default: 10)." },
+            "offset": { "type": "integer", "required": false, "description": "Pagination offset." }
+        },
+        "sample_request": {
+            "query": "laptop",
+            "platform": "Amazon",
+            "limit": 10
+        },
+        "sample_response": {
+            "status": "completed",
+            "extracted": {
+                "result_type": "filtered_multiplatform_products",
+                "active_platform": "Amazon",
+                "active_category": "All Categories",
+                "query": "laptop",
+                "total_results": 1,
+                "results": [
+                    {
+                        "id": "1234567890abcdef",
+                        "platform": "Amazon",
+                        "item_id": "B0EXAMPLE1",
+                        "title": "HP 15.6 inch Business Laptop 16GB RAM 512GB SSD",
+                        "price": "$429.99",
+                        "rating": "4.6",
+                        "seller_or_brand": "HP",
+                        "location": "United States",
+                        "url": "https://www.amazon.com/dp/B0EXAMPLE1"
+                    }
+                ]
+            }
+        }
+    },
+    "products": {
+        "template": "templates/products.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "Direct Multi-Platform Product Feed: Retrieve paginated product listings across all 8 marketplaces.",
+        "required_params": [],
+        "schema": {
+            "platform": { "type": "string", "required": false, "description": "Platform filter." },
+            "category": { "type": "string", "required": false, "description": "Category filter." },
+            "search": { "type": "string", "required": false, "description": "Full-text keyword filter." },
+            "date": { "type": "string", "required": false, "description": "Scraped date ('YYYY-MM-DD')." },
+            "limit": { "type": "integer", "required": false, "description": "Max items (1-500, default: 50)." },
+            "offset": { "type": "integer", "required": false, "description": "Pagination offset." }
+        },
+        "sample_request": { "limit": 20 },
+        "sample_response": {
+            "status": "success",
+            "count": 20,
+            "limit": 50,
+            "offset": 0,
+            "data": []
+        }
+    },
+    "platforms": {
+        "template": "templates/platforms.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "Supported Platforms & Categories Directory: Lists all 8 e-commerce platforms and 8 product categories.",
+        "required_params": [],
+        "schema": {},
+        "sample_request": {},
+        "sample_response": {
+            "status": "success",
+            "total_platforms": 8,
+            "platforms": ["Amazon", "Walmart", "AliExpress", "Daraz", "Flipkart", "OLX", "Alibaba", "Etsy"],
+            "total_categories": 8
+        }
+    },
+    "export": {
+        "template": "templates/export.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "Multi-Format Data Exporter: Export unified multi-platform product records to Excel (.xlsx), CSV (UTF-8 BOM), or JSON.",
+        "required_params": [],
+        "schema": {
+            "format": { "type": "string", "required": false, "description": "excel, xlsx, csv, json" },
+            "platform": { "type": "string", "required": false, "description": "Platform filter." },
+            "category": { "type": "string", "required": false, "description": "Category filter." },
+            "search": { "type": "string", "required": false, "description": "Search keyword." },
+            "limit": { "type": "integer", "required": false, "description": "Max rows (up to 2000)." },
+            "filename": { "type": "string", "required": false, "description": "Output filename." }
+        },
+        "sample_request": { "format": "excel", "limit": 100 },
+        "sample_response": { "status": "completed", "message": "Dataset exported successfully." }
+    },
+    "stats": {
+        "template": "templates/stats.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "Live Cross-Platform Telemetry: Inspect total indexed items, per-platform breakdown, and active WebSocket/SSE subscribers.",
+        "required_params": [],
+        "schema": {},
+        "sample_request": {},
+        "sample_response": {
+            "status": "success",
+            "data": {
+                "total_products": 4648,
+                "platform_count": 8
+            }
+        }
+    }
+}

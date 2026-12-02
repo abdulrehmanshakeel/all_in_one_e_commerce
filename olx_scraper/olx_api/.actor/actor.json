@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "quark-olx-pakistan-classifieds-api",
+  "title": "Quark OLX Pakistan Classifieds & Ads Intelligence API",
+  "description": "Enterprise-grade real-time OLX.com.pk classifieds, PKR pricing, city/neighborhood location, posted timestamp, featured badge, and specs intelligence API with SQLite WAL caching and Excel/CSV/JSON exports.",
+  "version": "1.0",
+  "dockerfilePath": "./Dockerfile",
+  "usesStandbyMode": true,
+  "webServerSchema": "./openapi.json",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

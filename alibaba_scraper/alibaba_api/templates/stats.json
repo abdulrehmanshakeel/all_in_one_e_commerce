@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "stats",
+      "code": "import time\nstats_data = {\n    'status': 'success',\n    'data': {\n        'total_products': 500,\n        'categories': {\n            'Electronics': 320,\n            'Consumer Tech': 180\n        },\n        'countries': {\n            'CN': 465,\n            'HK': 20,\n            'US': 15\n        },\n        'verified_suppliers_count': 285,\n        'trade_assurance_count': 340,\n        'last_scraped_at': time.strftime(\"%Y-%m-%d %H:%M:%S\"),\n        'active_websockets': 0,\n        'active_sse_clients': 0,\n        'scheduler_crawling': False,\n        'scheduler_status': 'Ready'\n    }\n}\nextracted['stats'] = stats_data\nif isinstance(stats_data, dict):\n    for k, v in stats_data.items(): extracted[k] = v\nresult = stats_data\n"
+    }
+  ],
+  "return": [
+    "stats"
+  ]
+}

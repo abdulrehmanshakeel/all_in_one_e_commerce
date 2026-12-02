@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "categories",
+      "code": "categories_data = {\n    'status': 'success',\n    'total_categories': 7,\n    'categories': ['Audio & Earbuds', 'Electronics', 'Fashion & Footwear', 'Home Appliances', 'Smartphones', 'Smartwatches', 'Tablets & Accessories'],\n    'category_keywords': {\n        'Electronics': 'laptops',\n        'Smartphones': '5g smartphones',\n        'Audio & Earbuds': 'bluetooth earbuds',\n        'Home Appliances': 'washing machine',\n        'Fashion & Footwear': 'running shoes',\n        'Smartwatches': 'smart watch',\n        'Tablets & Accessories': 'android tablet'\n    },\n    'supported_filters': ['query', 'category', 'discounted_only', 'bestseller_only', 'min_rating']\n}\nextracted['categories'] = categories_data\nif isinstance(categories_data, dict):\n    for k, v in categories_data.items(): extracted[k] = v\nresult = categories_data\n"
+    }
+  ],
+  "return": [
+    "categories"
+  ]
+}

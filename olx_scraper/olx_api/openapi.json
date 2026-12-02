@@ -1,0 +1,152 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Quark OLX Pakistan Classifieds & Ads Intelligence API",
+    "description": "Enterprise-grade real-time OLX.com.pk classifieds, PKR pricing, city/neighborhood location, posted timestamp, featured badge, and specs intelligence API with Playwright extraction, SQLite WAL caching, and multi-format exports.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "QuarkSol API Support",
+      "url": "https://quarksol.org",
+      "email": "support@quarksol.org"
+    },
+    "termsOfService": "https://quarksol.org/terms",
+    "license": {
+      "name": "Commercial API License",
+      "url": "https://quarksol.org/license"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://apistudio.quarksol.org/v2/services/classifieds/olx_api",
+      "description": "Production QuarkAPI Studio Gateway (RapidAPI Target URL)"
+    },
+    {
+      "url": "http://localhost:8080",
+      "description": "Local Development Server"
+    }
+  ],
+  "paths": {
+    "/health_check": {
+      "get": {
+        "tags": ["System"],
+        "summary": "System Health & Cluster Diagnostics",
+        "operationId": "health_check_get",
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HealthCheckResponse" } } } } }
+      },
+      "post": {
+        "tags": ["System"],
+        "summary": "System Health & Cluster Diagnostics (POST)",
+        "operationId": "health_check_post",
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HealthCheckResponse" } } } } }
+      }
+    },
+    "/search": {
+      "get": {
+        "tags": ["Classifieds Intelligence"],
+        "summary": "Universal OLX Classifieds & Location Search Hub",
+        "operationId": "search_ads_get",
+        "parameters": [
+          { "name": "query", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "city", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "condition", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "featured_only", "in": "query", "required": false, "schema": { "type": "boolean", "default": false } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 10 } },
+          { "name": "offset", "in": "query", "required": false, "schema": { "type": "integer", "default": 0 } }
+        ],
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SearchResponse" } } } } }
+      },
+      "post": {
+        "tags": ["Classifieds Intelligence"],
+        "summary": "Universal OLX Classifieds Search (POST)",
+        "operationId": "search_ads_post",
+        "requestBody": { "required": false, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SearchRequestBody" } } } },
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SearchResponse" } } } } }
+      }
+    },
+    "/ads": {
+      "get": {
+        "tags": ["Ads Feed"],
+        "summary": "Direct Paginated OLX Classifieds Feed",
+        "operationId": "get_ads_feed",
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 50 } },
+          { "name": "offset", "in": "query", "required": false, "schema": { "type": "integer", "default": 0 } },
+          { "name": "city", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdsFeedResponse" } } } } }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": ["Taxonomy"],
+        "summary": "Supported OLX Categories & Pakistan Cities",
+        "operationId": "get_categories_taxonomy",
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CategoriesResponse" } } } } }
+      }
+    },
+    "/export": {
+      "get": {
+        "tags": ["Data Export"],
+        "summary": "Export Filtered OLX Dataset (Excel, CSV, JSON)",
+        "operationId": "export_dataset",
+        "parameters": [
+          { "name": "format", "in": "query", "required": false, "schema": { "type": "string", "enum": ["excel", "xlsx", "csv", "json"], "default": "excel" } },
+          { "name": "city", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 100 } }
+        ],
+        "responses": { "200": { "description": "Binary spreadsheet or data file download" } }
+      }
+    },
+    "/stats": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Live System Statistics & Telemetry",
+        "operationId": "get_live_stats",
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/StatsResponse" } } } } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthCheckResponse": { "type": "object", "properties": { "status": { "type": "string" }, "extracted": { "type": "object" } } },
+      "SearchRequestBody": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "example": "Hp Pro Book" },
+          "city": { "type": "string", "example": "Karachi" },
+          "featured_only": { "type": "boolean", "example": false },
+          "limit": { "type": "integer", "example": 10 },
+          "offset": { "type": "integer", "example": 0 }
+        }
+      },
+      "OlxAd": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "ad_id": { "type": "string" },
+          "title": { "type": "string" },
+          "price": { "type": "string" },
+          "location": { "type": "string" },
+          "posted_at": { "type": "string" },
+          "featured": { "type": "string" },
+          "seller": { "type": "string" },
+          "condition": { "type": "string" },
+          "brand": { "type": "string" },
+          "verified": { "type": "string" },
+          "specs": { "type": "string" },
+          "category": { "type": "string" },
+          "url": { "type": "string" },
+          "image_url": { "type": "string" },
+          "scraped_at": { "type": "string" }
+        }
+      },
+      "SearchResponse": { "type": "object", "properties": { "status": { "type": "string" }, "extracted": { "type": "object" } } },
+      "AdsFeedResponse": { "type": "object", "properties": { "status": { "type": "string" }, "count": { "type": "integer" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/OlxAd" } } } },
+      "CategoriesResponse": { "type": "object", "properties": { "status": { "type": "string" }, "total_categories": { "type": "integer" }, "categories": { "type": "array", "items": { "type": "string" } } } },
+      "StatsResponse": { "type": "object", "properties": { "status": { "type": "string" }, "data": { "type": "object" } } }
+    }
+  }
+}

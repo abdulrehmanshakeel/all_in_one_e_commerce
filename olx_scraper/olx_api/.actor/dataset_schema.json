@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": { "type": "string" },
+      "ad_id": { "type": "string" },
+      "title": { "type": "string" },
+      "price": { "type": "string" },
+      "location": { "type": "string" },
+      "posted_at": { "type": "string" },
+      "featured": { "type": "string" },
+      "seller": { "type": "string" },
+      "condition": { "type": "string" },
+      "brand": { "type": "string" },
+      "verified": { "type": "string" },
+      "specs": { "type": "string" },
+      "category": { "type": "string" },
+      "url": { "type": "string" },
+      "image_url": { "type": "string" },
+      "scraped_at": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["title", "price", "location", "posted_at", "featured", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Ad Title" },
+          "price": { "label": "Price" },
+          "location": { "label": "Location" },
+          "posted_at": { "label": "Posted At" },
+          "featured": { "label": "Featured" },
+          "url": { "label": "Ad URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

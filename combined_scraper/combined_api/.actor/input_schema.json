@@ -1,0 +1,79 @@
+{
+  "title": "Combined Multi-Platform E-Commerce Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search Keyword",
+      "type": "string",
+      "description": "Keyword or phrase to search across all 8 supported platforms (e.g. 'laptops', 'wireless earbuds', 'leather wallet'). Leave blank for auto-rotating multi-platform discovery.",
+      "editor": "textfield",
+      "prefill": "laptops"
+    },
+    "platform": {
+      "title": "E-Commerce Platform",
+      "type": "string",
+      "description": "Filter by a specific platform or choose 'All' across all 8 marketplaces.",
+      "editor": "select",
+      "enum": [
+        "All",
+        "Amazon",
+        "Walmart",
+        "AliExpress",
+        "Daraz",
+        "Flipkart",
+        "OLX",
+        "Alibaba",
+        "Etsy"
+      ],
+      "default": "All"
+    },
+    "category": {
+      "title": "Product Category",
+      "type": "string",
+      "description": "Optional retail category filter.",
+      "editor": "select",
+      "enum": [
+        "All",
+        "Electronics",
+        "Fashion & Apparel",
+        "Home & Kitchen",
+        "Gaming & Consoles",
+        "Mobile & Accessories",
+        "Beauty & Health",
+        "Industrial & Wholesale",
+        "Handmade & Vintage"
+      ],
+      "default": "All"
+    },
+    "min_rating": {
+      "title": "Minimum Star Rating",
+      "type": "number",
+      "description": "Minimum rating threshold (e.g. 4.0).",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "format": {
+      "title": "Export Format",
+      "type": "string",
+      "description": "Select dataset export format.",
+      "editor": "select",
+      "enum": [
+        "json",
+        "excel",
+        "csv"
+      ],
+      "default": "json"
+    },
+    "limit": {
+      "title": "Maximum Results",
+      "type": "integer",
+      "description": "Maximum number of products to return (1 to 200).",
+      "editor": "number",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 200
+    }
+  }
+}

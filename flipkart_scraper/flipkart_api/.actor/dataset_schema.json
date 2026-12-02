@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": { "type": "string" },
+      "pid": { "type": "string" },
+      "title": { "type": "string" },
+      "price": { "type": "string" },
+      "original_price": { "type": "string" },
+      "discount": { "type": "string" },
+      "rating": { "type": "string" },
+      "ratings_count": { "type": "string" },
+      "reviews_count": { "type": "string" },
+      "highlights": { "type": "string" },
+      "badges": { "type": "string" },
+      "category": { "type": "string" },
+      "url": { "type": "string" },
+      "image_url": { "type": "string" },
+      "scraped_at": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["title", "price", "original_price", "discount", "rating", "ratings_count", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Product Title" },
+          "price": { "label": "Price (INR)" },
+          "original_price": { "label": "Original Price" },
+          "discount": { "label": "Discount" },
+          "rating": { "label": "Rating" },
+          "ratings_count": { "label": "Ratings" },
+          "url": { "label": "Flipkart URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

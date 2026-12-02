@@ -1,0 +1,66 @@
+{
+    "free": {
+        "name": "Free",
+        "monthly_quota": 500,
+        "requests_per_month": 500,
+        "rate_limit_rpm": 20,
+        "price": "$0",
+        "features": [
+            "500 requests/month",
+            "20 requests/minute",
+            "Universal Walmart Product Search across 7 retail categories",
+            "Walmart 1P vs 3P Marketplace Seller Flags",
+            "Basic Category & Price Filtering",
+            "Community Support"
+        ]
+    },
+    "starter": {
+        "name": "Starter",
+        "monthly_quota": 10000,
+        "requests_per_month": 10000,
+        "rate_limit_rpm": 120,
+        "price": "$29/mo",
+        "features": [
+            "10,000 requests/month",
+            "120 requests/minute",
+            "All 7 Retail Categories & Item ID Tracking",
+            "In-Stock, Rating, Seller & Non-Sponsored Filtering",
+            "Date & Date-Range Historical Filtering (YYYY-MM-DD)",
+            "Excel (.xlsx), CSV, and JSON Exporter Access",
+            "Standard Email Support"
+        ]
+    },
+    "growth": {
+        "name": "Growth",
+        "monthly_quota": 60000,
+        "requests_per_month": 60000,
+        "rate_limit_rpm": 300,
+        "price": "$99/mo",
+        "features": [
+            "60,000 requests/month",
+            "300 requests/minute",
+            "Live WebSockets (/ws/products) & SSE Streaming Access",
+            "Live Playwright Walmart Extraction Fallback",
+            "SHA-256 Product Deduplication Guarantee",
+            "Sub-50ms Response Latency on Indexed Catalog",
+            "Commercial Data Redistribution Rights",
+            "Priority Support & 99.9% Uptime SLA"
+        ]
+    },
+    "business": {
+        "name": "Business",
+        "monthly_quota": 500000,
+        "requests_per_month": 500000,
+        "rate_limit_rpm": 1000,
+        "price": "$299/mo",
+        "features": [
+            "500,000 requests/month",
+            "1,000 requests/minute",
+            "High-Concurrency Retail Price Monitoring Pipelines",
+            "Custom Walmart Store & Fulfilment Zone Tracking",
+            "Enterprise Data Warehouse (Snowflake / BigQuery) Replication",
+            "Custom Webhook Price-Drop Alerts",
+            "Dedicated Account Engineering & 24/7 Priority SLA"
+        ]
+    }
+}

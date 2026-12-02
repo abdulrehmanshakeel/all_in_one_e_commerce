@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "platforms",
+      "code": "platforms_data = {\n    'status': 'success',\n    'total_platforms': 8,\n    'platforms': ['Amazon', 'Walmart', 'AliExpress', 'Daraz', 'Flipkart', 'OLX', 'Alibaba', 'Etsy'],\n    'total_categories': 8,\n    'categories': [\n        'Electronics',\n        'Fashion & Apparel',\n        'Home & Kitchen',\n        'Gaming & Consoles',\n        'Mobile & Accessories',\n        'Beauty & Health',\n        'Industrial & Wholesale',\n        'Handmade & Vintage'\n    ]\n}\nextracted['platforms'] = platforms_data\nfor k, v in platforms_data.items():\n    extracted[k] = v\nresult = platforms_data\n"
+    }
+  ],
+  "return": [
+    "platforms"
+  ]
+}

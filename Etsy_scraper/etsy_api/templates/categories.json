@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "categories",
+      "code": "categories_data = {\n    'status': 'success',\n    'total_categories': 7,\n    'categories': ['Apparel & Bags', 'Custom Gifts', 'Digital Downloads', 'Handmade & Tech', 'Home Decor', 'Jewelry & Rings', 'Vintage Finds'],\n    'category_keywords': {\n        'Handmade & Tech': 'laptops',\n        'Jewelry & Rings': 'handmade silver ring',\n        'Home Decor': 'wall art',\n        'Vintage Finds': 'vintage camera',\n        'Custom Gifts': 'personalized mug',\n        'Digital Downloads': 'printable planner',\n        'Apparel & Bags': 'leather tote bag'\n    },\n    'badge_types': ['Bestseller', 'Star Seller', 'Free shipping', 'Popular now', \"Etsy's Pick\"]\n}\nextracted['categories'] = categories_data\nif isinstance(categories_data, dict):\n    for k, v in categories_data.items(): extracted[k] = v\nresult = categories_data\n"
+    }
+  ],
+  "return": [
+    "categories"
+  ]
+}

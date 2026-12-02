@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "quark-alibaba-b2b-product-intelligence-api",
+  "title": "Quark Alibaba B2B Product & Supplier Intelligence API",
+  "description": "Enterprise-grade real-time Alibaba.com B2B product, MOQ, wholesale pricing, and verified supplier intelligence scraper and API with SQLite WAL caching and Excel/CSV/JSON exports.",
+  "version": "1.0",
+  "dockerfilePath": "./Dockerfile",
+  "usesStandbyMode": true,
+  "webServerSchema": "./openapi.json",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

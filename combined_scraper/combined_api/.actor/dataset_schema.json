@@ -1,0 +1,47 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": { "type": "string" },
+      "platform": { "type": "string" },
+      "item_id": { "type": "string" },
+      "title": { "type": "string" },
+      "price": { "type": "string" },
+      "original_price": { "type": "string" },
+      "discount": { "type": "string" },
+      "rating": { "type": "string" },
+      "reviews": { "type": "string" },
+      "sales_or_moq": { "type": "string" },
+      "seller_or_brand": { "type": "string" },
+      "location": { "type": "string" },
+      "badges_or_specs": { "type": "string" },
+      "category": { "type": "string" },
+      "query_tag": { "type": "string" },
+      "url": { "type": "string" },
+      "image_url": { "type": "string" },
+      "scraped_at": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["platform", "title", "price", "rating", "seller_or_brand", "location", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "platform": { "label": "Platform" },
+          "title": { "label": "Product Title" },
+          "price": { "label": "Current Price" },
+          "rating": { "label": "Rating" },
+          "seller_or_brand": { "label": "Seller / Brand" },
+          "location": { "label": "Location" },
+          "url": { "label": "Product URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

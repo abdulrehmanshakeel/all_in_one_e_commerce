@@ -1,0 +1,136 @@
+{
+  "health_check": {
+    "template": "templates/health_check.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "System Health & Cluster Diagnostics: Verifies connectivity with SQLite WAL storage, live Playwright Alibaba extractor, and supported B2B categories.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "health": {
+          "status": "healthy",
+          "service": "Quark Alibaba B2B Product & Supplier Intelligence API",
+          "version": "1.0.0",
+          "timestamp": 1796209200,
+          "gateway": "ok",
+          "providers": {
+            "database_sqlite_wal": "connected",
+            "live_playwright_engine": "connected",
+            "supported_categories_count": 7,
+            "total_products_indexed": 500
+          }
+        }
+      }
+    }
+  },
+  "search": {
+    "template": "templates/search.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Universal Alibaba Product & Supplier Search Hub: Filter wholesale listings by keyword, category, country, Verified Supplier status, and Trade Assurance with live Playwright fallback.",
+    "required_params": [],
+    "schema": {
+      "query": { "type": "string", "required": false, "description": "Product keyword (e.g. 'laptops', 'smart watch')." },
+      "category": { "type": "string", "required": false, "description": "Category filter (e.g. 'Electronics', 'Solar & Energy')." },
+      "country": { "type": "string", "required": false, "description": "Supplier country code (e.g. 'CN', 'US', 'PK')." },
+      "verified_only": { "type": "boolean", "required": false, "description": "Filter verified suppliers only." },
+      "trade_assurance": { "type": "boolean", "required": false, "description": "Filter Trade Assurance suppliers only." },
+      "limit": { "type": "integer", "required": false, "description": "Maximum products to return (1-100, default: 10)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset (default: 0)." }
+    },
+    "sample_request": { "query": "laptops", "limit": 10 },
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "result_type": "filtered_products",
+        "active_category": "Electronics",
+        "query": "laptops",
+        "total_results": 1,
+        "results": [
+          {
+            "id": "a1b2c3d4e5f60718",
+            "title": "New Wholesale OEM 14 Inch Business Laptop Windows 11 Pro",
+            "price": "PKR 627,913",
+            "moq": "Min. order: 1 piece",
+            "supplier": "Verified OEM Factory",
+            "years": "3 yrs CN",
+            "country": "CN",
+            "verified": "Yes",
+            "trade_assurance": "Yes",
+            "rating": "4.6",
+            "category": "Electronics",
+            "url": "https://www.alibaba.com/product-detail/New-Wholesale-OEM-14-Inch-Business_1601831560906.html",
+            "image_url": "https://s.alicdn.com/@sc04/kf/He7a0bbfcca514ea18ad813009ba967beU.png_300x300.png",
+            "scraped_at": "2026-11-30 19:12:20"
+          }
+        ]
+      }
+    }
+  },
+  "products": {
+    "template": "templates/products.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Direct High-Volume Wholesale Catalog Feed: Retrieve Alibaba products with pagination and supplier filters.",
+    "required_params": [],
+    "schema": {
+      "category": { "type": "string", "required": false, "description": "Product category filter." },
+      "country": { "type": "string", "required": false, "description": "Country code filter." },
+      "search": { "type": "string", "required": false, "description": "Full-text search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max items (1-500, default: 50)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset." }
+    },
+    "sample_request": { "limit": 20 },
+    "sample_response": {
+      "status": "success",
+      "count": 1,
+      "limit": 20,
+      "offset": 0,
+      "data": []
+    }
+  },
+  "categories": {
+    "template": "templates/categories.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "B2B Category & Supplier Region Directory: Returns all supported Alibaba product categories and country codes.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "success",
+      "total_categories": 7,
+      "categories": ["Apparel & Fashion", "Consumer Tech", "Electronics", "Home & Garden", "Machinery & Industrial", "Packaging & Printing", "Solar & Energy"]
+    }
+  },
+  "export": {
+    "template": "templates/export.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Multi-Format Data Exporter: Generate downloadable Excel spreadsheets (.xlsx), CSV with UTF-8 BOM, or JSON datasets.",
+    "required_params": [],
+    "schema": {
+      "format": { "type": "string", "required": false, "description": "File format: 'excel', 'csv', or 'json'." },
+      "search": { "type": "string", "required": false, "description": "Search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max rows to export (default: 100)." }
+    },
+    "sample_request": { "format": "excel", "limit": 50 },
+    "sample_response": { "status": "completed", "message": "Binary spreadsheet file (.xlsx) stream returned." }
+  },
+  "stats": {
+    "template": "templates/stats.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Live Metrics & Catalog Telemetry: Inspect indexed product counts, verified suppliers, and streaming clients.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "success",
+      "data": { "total_products": 500, "active_websockets": 0, "scheduler_status": "Ready" }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "health_check": {
+    "template": "templates/health_check.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "System Health & Cluster Diagnostics: Verifies connectivity with SQLite WAL storage, live Playwright Etsy extractor, and supported categories.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "health": {
+          "status": "healthy",
+          "service": "Quark Etsy Handmade & Vintage Marketplace Intelligence API",
+          "version": "1.0.0",
+          "timestamp": 1796211100,
+          "gateway": "ok",
+          "providers": {
+            "database_sqlite_wal": "connected",
+            "live_playwright_engine": "connected",
+            "supported_categories_count": 7,
+            "total_listings_indexed": 500
+          }
+        }
+      }
+    }
+  },
+  "search": {
+    "template": "templates/search.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Universal Etsy Listing & Shop Search Hub: Filter handmade and vintage listings by keyword, category, badge, shop_name, free_shipping, and bestseller_only with live Playwright fallback.",
+    "required_params": [],
+    "schema": {
+      "query": { "type": "string", "required": false, "description": "Product keyword (e.g. 'laptop', 'silver ring')." },
+      "category": { "type": "string", "required": false, "description": "Category filter (e.g. 'Handmade & Tech', 'Vintage Finds')." },
+      "badge": { "type": "string", "required": false, "description": "Badge filter ('Bestseller', 'Star Seller', 'Free shipping')." },
+      "shop_name": { "type": "string", "required": false, "description": "Filter by Etsy shop name." },
+      "free_shipping": { "type": "boolean", "required": false, "description": "Return listings offering free shipping." },
+      "bestseller_only": { "type": "boolean", "required": false, "description": "Return Bestseller listings only." },
+      "limit": { "type": "integer", "required": false, "description": "Maximum listings to return (1-100, default: 10)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset (default: 0)." }
+    },
+    "sample_request": { "query": "thinkpad", "limit": 10 },
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "result_type": "filtered_listings",
+        "active_category": "Vintage Finds",
+        "query": "thinkpad",
+        "total_results": 1,
+        "results": [
+          {
+            "id": "e1f2a3b4c5d60718",
+            "listing_id": "4306668476",
+            "title": "laptop lenovo ibm R61e thinkpad 7650-8RG",
+            "price": "USD227.79",
+            "original_price": "N/A",
+            "shop_name": "By Antiquebambam From shop Antiquebambam",
+            "rating": "N/A",
+            "badges": "None",
+            "category": "Vintage Finds",
+            "url": "https://www.etsy.com/listing/4306668476/laptop-lenovo-ibm-r61e-thinkpad-7650-8rg",
+            "scraped_at": "2026-11-30 19:53:23"
+          }
+        ]
+      }
+    }
+  },
+  "listings": {
+    "template": "templates/listings.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Direct High-Volume Etsy Listings Feed: Retrieve indexed listings with pagination, badge, and shop filters.",
+    "required_params": [],
+    "schema": {
+      "category": { "type": "string", "required": false, "description": "Category filter." },
+      "badge": { "type": "string", "required": false, "description": "Badge filter." },
+      "search": { "type": "string", "required": false, "description": "Full-text search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max items (1-500, default: 50)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset." }
+    },
+    "sample_request": { "limit": 20 },
+    "sample_response": { "status": "success", "count": 1, "limit": 20, "offset": 0, "data": [] }
+  },
+  "categories": {
+    "template": "templates/categories.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Etsy Category & Badge Taxonomy Directory.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "success",
+      "total_categories": 7,
+      "categories": ["Apparel & Bags", "Custom Gifts", "Digital Downloads", "Handmade & Tech", "Home Decor", "Jewelry & Rings", "Vintage Finds"],
+      "badge_types": ["Bestseller", "Star Seller", "Free shipping", "Popular now", "Etsy's Pick"]
+    }
+  },
+  "export": {
+    "template": "templates/export.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Multi-Format Data Exporter: Generate downloadable Excel spreadsheets (.xlsx), CSV with UTF-8 BOM, or JSON datasets.",
+    "required_params": [],
+    "schema": {
+      "format": { "type": "string", "required": false, "description": "File format: 'excel', 'csv', or 'json'." },
+      "search": { "type": "string", "required": false, "description": "Search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max rows to export (default: 100)." }
+    },
+    "sample_request": { "format": "excel", "limit": 50 },
+    "sample_response": { "status": "completed", "message": "Binary spreadsheet file (.xlsx) stream returned." }
+  },
+  "stats": {
+    "template": "templates/stats.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Live Metrics & Catalog Telemetry: Inspect indexed listings, Bestseller counts, Star Sellers, and streaming clients.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": { "status": "success", "data": { "total_listings": 500, "active_websockets": 0, "scheduler_status": "Ready" } }
+  }
+}

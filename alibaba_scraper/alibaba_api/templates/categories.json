@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "categories",
+      "code": "categories_data = {\n    'status': 'success',\n    'total_categories': 7,\n    'categories': ['Apparel & Fashion', 'Consumer Tech', 'Electronics', 'Home & Garden', 'Machinery & Industrial', 'Packaging & Printing', 'Solar & Energy'],\n    'category_keywords': {\n        'Electronics': 'laptops',\n        'Consumer Tech': 'smart watch',\n        'Solar & Energy': 'solar panel',\n        'Apparel & Fashion': 'leather jacket',\n        'Machinery & Industrial': 'cnc machine',\n        'Packaging & Printing': 'custom packaging box',\n        'Home & Garden': 'led lamp'\n    },\n    'supplier_regions': ['CN', 'US', 'PK', 'IN', 'TR', 'VN', 'TW', 'HK', 'KR', 'DE']\n}\nextracted['categories'] = categories_data\nif isinstance(categories_data, dict):\n    for k, v in categories_data.items(): extracted[k] = v\nresult = categories_data\n"
+    }
+  ],
+  "return": [
+    "categories"
+  ]
+}

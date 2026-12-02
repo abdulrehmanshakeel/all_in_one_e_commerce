@@ -1,0 +1,69 @@
+{
+  "title": "Flipkart India E-Commerce Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search Keyword",
+      "type": "string",
+      "description": "Product keyword to search on Flipkart.com (e.g. 'laptops', '5g smartphones', 'running shoes').",
+      "editor": "textfield",
+      "prefill": "laptops"
+    },
+    "category": {
+      "title": "Product Category",
+      "type": "string",
+      "description": "Filter by product category or select 'All'.",
+      "editor": "select",
+      "enum": [
+        "All",
+        "Electronics",
+        "Smartphones",
+        "Audio & Earbuds",
+        "Home Appliances",
+        "Fashion & Footwear",
+        "Smartwatches",
+        "Tablets & Accessories"
+      ],
+      "default": "All"
+    },
+    "discounted_only": {
+      "title": "Discounted Items Only",
+      "type": "boolean",
+      "description": "Filter products with an active discount.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "bestseller_only": {
+      "title": "Bestsellers Only",
+      "type": "boolean",
+      "description": "Filter products marked Bestseller.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "min_rating": {
+      "title": "Minimum Rating",
+      "type": "number",
+      "description": "Minimum star rating threshold (e.g. 4.0).",
+      "editor": "number",
+      "default": 0
+    },
+    "format": {
+      "title": "Export Format",
+      "type": "string",
+      "description": "Select export dataset format.",
+      "editor": "select",
+      "enum": ["json", "excel", "csv"],
+      "default": "json"
+    },
+    "limit": {
+      "title": "Maximum Products",
+      "type": "integer",
+      "description": "Maximum number of products to return (1 to 200).",
+      "editor": "number",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 200
+    }
+  }
+}

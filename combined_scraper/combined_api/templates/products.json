@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "products",
+      "code": "import os, sqlite3\n\ndef _clean_str(val, default=\"\"):\n    if val is None:\n        return default\n    s = str(val).strip()\n    if not s or s.startswith(\"{{\") or s.endswith(\"}}\") or s.lower() in (\"{}\", \"{ }\", \"nan\", \"null\", \"none\", \"undefined\", '\"\"', \"''\"):\n        return default\n    return s\n\ndef _clean_int(val, default=20):\n    s = _clean_str(val)\n    if not s:\n        return default\n    try:\n        return max(1, min(500, int(float(s))))\n    except Exception:\n        return default\n\nq = \"\"\nplat = \"\"\ncat = \"\"\nlimit = 20\n\ntry:\n    if 'params' in globals() and isinstance(params, dict):\n        q = _clean_str(params.get('search') or params.get('query'))\n        plat = _clean_str(params.get('platform'))\n        cat = _clean_str(params.get('category'))\n        limit = _clean_int(params.get('limit'), 20)\nexcept Exception:\n    pass\n\nif not q: q = _clean_str(\"\"\"{{search}}\"\"\")\nif not plat: plat = _clean_str(\"\"\"{{platform}}\"\"\")\nif not cat: cat = _clean_str(\"\"\"{{category}}\"\"\")\n\nitems = []\ndb_path = os.path.join(os.getcwd(), \"combined.db\")\nif os.path.exists(db_path):\n    conn = sqlite3.connect(db_path)\n    conn.row_factory = sqlite3.Row\n    sql = \"SELECT * FROM products WHERE 1=1\"\n    args = []\n    if q:\n        sql += \" AND (LOWER(title) LIKE LOWER(?) OR LOWER(seller_or_brand) LIKE LOWER(?) OR LOWER(platform) LIKE LOWER(?))\"\n        args.extend([f\"%{q}%\", f\"%{q}%\", f\"%{q}%\"])\n    if plat and plat.lower() not in (\"all\", \"all platforms\"):\n        sql += \" AND LOWER(platform) = LOWER(?)\"\n        args.append(plat)\n    if cat and cat.lower() not in (\"all\", \"all categories\"):\n        sql += \" AND LOWER(category) = LOWER(?)\"\n        args.append(cat)\n    sql += \" ORDER BY scraped_at DESC LIMIT ?\"\n    args.append(limit)\n    items = [dict(r) for r in conn.execute(sql, args).fetchall()]\n    conn.close()\n\nout_data = {\n    \"status\": \"success\",\n    \"count\": len(items),\n    \"limit\": limit,\n    \"offset\": 0,\n    \"data\": items\n}\nextracted['products'] = out_data\nextracted['data'] = items\nresult = out_data\n"
+    }
+  ],
+  "return": [
+    "products"
+  ]
+}

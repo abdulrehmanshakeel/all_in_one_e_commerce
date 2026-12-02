@@ -1,0 +1,43 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": { "type": "string" },
+      "title": { "type": "string" },
+      "price": { "type": "string" },
+      "moq": { "type": "string" },
+      "supplier": { "type": "string" },
+      "years": { "type": "string" },
+      "country": { "type": "string" },
+      "verified": { "type": "string" },
+      "trade_assurance": { "type": "string" },
+      "rating": { "type": "string" },
+      "category": { "type": "string" },
+      "url": { "type": "string" },
+      "image_url": { "type": "string" },
+      "scraped_at": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["title", "price", "moq", "supplier", "country", "verified", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Product Title" },
+          "price": { "label": "Wholesale Price" },
+          "moq": { "label": "MOQ" },
+          "supplier": { "label": "Supplier" },
+          "country": { "label": "Country" },
+          "verified": { "label": "Verified" },
+          "url": { "label": "Alibaba URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

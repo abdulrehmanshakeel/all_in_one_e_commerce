@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "categories",
+      "code": "categories_data = {\n    'status': 'success',\n    'total_categories': 7,\n    'categories': ['Cameras & Photo', 'Collectibles', 'Electronics', 'Fashion & Sneakers', 'Home & Garden', 'Smartphones', 'Watches & Jewelry'],\n    'category_keywords': {\n        'Electronics': 'laptops',\n        'Watches & Jewelry': 'watches',\n        'Smartphones': 'iphone 15',\n        'Cameras & Photo': 'mirrorless camera',\n        'Collectibles': 'vintage coins',\n        'Fashion & Sneakers': 'nike sneakers',\n        'Home & Garden': 'dyson vacuum'\n    },\n    'conditions': ['all', 'new', 'refurbished', 'used']\n}\nextracted['categories'] = categories_data\nif isinstance(categories_data, dict):\n    for k, v in categories_data.items(): extracted[k] = v\nresult = categories_data\n"
+    }
+  ],
+  "return": [
+    "categories"
+  ]
+}

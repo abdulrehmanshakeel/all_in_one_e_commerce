@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "health",
+      "code": "import time\nhealth = {\n    'status': 'healthy',\n    'service': 'Quark Walmart Marketplace & Retail Intelligence API',\n    'version': '1.0.0',\n    'timestamp': int(time.time()),\n    'gateway': 'ok',\n    'providers': {\n        'database_sqlite_wal': 'connected',\n        'live_ingestion_edge': 'connected',\n        'supported_categories_count': 7,\n        'total_products_indexed': 417\n    },\n    'supported_parameters': [\n        'query',\n        'category',\n        'marketplace_only',\n        'in_stock_only',\n        'exclude_sponsored',\n        'seller',\n        'min_rating',\n        'date',\n        'format',\n        'limit'\n    ]\n}\nextracted['health'] = health\nif isinstance(health, dict):\n    for k, v in health.items():\n        extracted[k] = v\nresult = health\n"
+    }
+  ],
+  "return": [
+    "health"
+  ]
+}

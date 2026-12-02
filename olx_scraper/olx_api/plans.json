@@ -1,0 +1,64 @@
+{
+    "free": {
+        "name": "Free",
+        "monthly_quota": 500,
+        "requests_per_month": 500,
+        "rate_limit_rpm": 20,
+        "price": "$0",
+        "features": [
+            "500 requests/month",
+            "20 requests/minute",
+            "Universal OLX Pakistan Classifieds Search",
+            "PKR Price, Location & Posted Time Extraction",
+            "Basic City & Keyword Filtering",
+            "Community Support"
+        ]
+    },
+    "starter": {
+        "name": "Starter",
+        "monthly_quota": 10000,
+        "requests_per_month": 10000,
+        "rate_limit_rpm": 120,
+        "price": "$29/mo",
+        "features": [
+            "10,000 requests/month",
+            "120 requests/minute",
+            "Featured Ad, Seller & Extra Specs Filtering",
+            "City & Neighborhood Segmentation (Karachi, Lahore, Islamabad)",
+            "Excel (.xlsx), CSV, and JSON File Exporter Access",
+            "Standard Email Support"
+        ]
+    },
+    "growth": {
+        "name": "Growth",
+        "monthly_quota": 60000,
+        "requests_per_month": 60000,
+        "rate_limit_rpm": 300,
+        "price": "$99/mo",
+        "features": [
+            "60,000 requests/month",
+            "300 requests/minute",
+            "Live WebSockets (/ws/ads) & SSE Streaming Access",
+            "Live Playwright Extraction Fallback on Unindexed Keywords",
+            "SHA-256 Classifieds Deduplication Guarantee",
+            "Sub-50ms Response Latency on Indexed Ads",
+            "Commercial Data Redistribution Rights",
+            "Priority Support & 99.9% Uptime SLA"
+        ]
+    },
+    "business": {
+        "name": "Business",
+        "monthly_quota": 500000,
+        "requests_per_month": 500000,
+        "rate_limit_rpm": 1000,
+        "price": "$299/mo",
+        "features": [
+            "500,000 requests/month",
+            "1,000 requests/minute",
+            "High-Concurrency Local Market Deal Alert Pipelines",
+            "Custom Category Onboarding & Extraction Rules",
+            "Enterprise Data Warehouse Direct Sync",
+            "Dedicated Account Engineering & 24/7 Priority SLA"
+        ]
+    }
+}

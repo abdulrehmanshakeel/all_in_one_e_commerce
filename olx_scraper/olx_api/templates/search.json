@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "search",
+      "code": "import os, sqlite3\n\ndef _clean_str(val, default=\"\"):\n    if val is None: return default\n    s = str(val).strip()\n    if not s or s.startswith(\"{{\") or s.endswith(\"}}\") or s.lower() in (\"{}\", \"nan\", \"null\", \"none\", \"undefined\"):\n        return default\n    return s\n\ndef _clean_int(val, default=10):\n    s = _clean_str(val)\n    if not s: return default\n    try: return max(1, min(100, int(float(s))))\n    except Exception: return default\n\nq = _clean_str(params.get('query') or params.get('search')) if 'params' in globals() and isinstance(params, dict) else \"\"\ncat = _clean_str(params.get('category')) if 'params' in globals() and isinstance(params, dict) else \"\"\ncity = _clean_str(params.get('city')) if 'params' in globals() and isinstance(params, dict) else \"\"\nlimit = _clean_int(params.get('limit'), 10) if 'params' in globals() and isinstance(params, dict) else 10\n\nif not q: q = _clean_str(\"\"\"{{query}}\"\"\")\nif not cat: cat = _clean_str(\"\"\"{{category}}\"\"\")\nif not city: city = _clean_str(\"\"\"{{city}}\"\"\")\nraw_lim = _clean_str(\"\"\"{{limit}}\"\"\")\nif raw_lim and raw_lim.isdigit(): limit = _clean_int(raw_lim, limit)\n\ndb_path = os.path.join(os.getcwd(), \"olx.db\")\nresults = []\nif os.path.exists(db_path):\n    conn = sqlite3.connect(db_path)\n    conn.row_factory = sqlite3.Row\n    sql = \"SELECT * FROM ads WHERE 1=1\"\n    args = []\n    if q: sql += \" AND LOWER(title) LIKE LOWER(?)\"; args.append(f\"%{q}%\")\n    if cat and cat.lower() != \"all\": sql += \" AND LOWER(category) = LOWER(?)\"; args.append(cat)\n    if city and city.lower() != \"all\": sql += \" AND LOWER(location) LIKE LOWER(?)\"; args.append(f\"%{city}%\")\n    sql += \" ORDER BY scraped_at DESC LIMIT ?\"; args.append(limit)\n    results = [dict(r) for r in conn.execute(sql, args).fetchall()]\n    conn.close()\n\nout_data = {\n    \"result_type\": \"filtered_ads\" if (q or cat or city) else \"auto_rotated_ads\",\n    \"query\": q or None,\n    \"active_category\": cat or \"All\",\n    \"city_filter\": city or \"All Cities\",\n    \"total_results\": len(results),\n    \"results\": results\n}\nextracted['search'] = out_data\nfor k, v in out_data.items(): extracted[k] = v\nresult = out_data\n"
+    }
+  ],
+  "return": [
+    "search"
+  ]
+}

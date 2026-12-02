@@ -1,0 +1,48 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": { "type": "string" },
+      "item_id": { "type": "string" },
+      "title": { "type": "string" },
+      "price": { "type": "string" },
+      "shipping": { "type": "string" },
+      "condition": { "type": "string" },
+      "buying_format": { "type": "string" },
+      "watchers_or_sold": { "type": "string" },
+      "seller": { "type": "string" },
+      "seller_rating": { "type": "string" },
+      "location": { "type": "string" },
+      "specs": { "type": "string" },
+      "promo_or_badges": { "type": "string" },
+      "sponsored": { "type": "string" },
+      "category": { "type": "string" },
+      "url": { "type": "string" },
+      "image_url": { "type": "string" },
+      "scraped_at": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["title", "price", "shipping", "condition", "seller", "seller_rating", "location", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Title" },
+          "price": { "label": "Price" },
+          "shipping": { "label": "Shipping" },
+          "condition": { "label": "Condition" },
+          "seller": { "label": "Seller" },
+          "seller_rating": { "label": "Feedback" },
+          "location": { "label": "Location" },
+          "url": { "label": "eBay URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

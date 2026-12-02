@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "quark-combined-ecommerce-intelligence-api",
+  "title": "Quark Combined Multi-Platform E-Commerce Intelligence API",
+  "description": "Enterprise-grade unified multi-platform e-commerce intelligence API covering Amazon, Walmart, AliExpress, Daraz, Flipkart, OLX, Alibaba, and Etsy with normalized schema, price benchmarking, and Excel/CSV/JSON exports.",
+  "version": "1.0",
+  "dockerfilePath": "./Dockerfile",
+  "usesStandbyMode": true,
+  "webServerSchema": "./openapi.json",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

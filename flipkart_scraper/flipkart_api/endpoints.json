@@ -1,0 +1,125 @@
+{
+  "health_check": {
+    "template": "templates/health_check.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "System Health & Cluster Diagnostics: Verifies connectivity with SQLite WAL storage, live Playwright Flipkart extractor, and supported categories.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "health": {
+          "status": "healthy",
+          "service": "Quark Flipkart India E-Commerce Intelligence API",
+          "version": "1.0.0",
+          "timestamp": 1796211500,
+          "gateway": "ok",
+          "providers": {
+            "database_sqlite_wal": "connected",
+            "live_playwright_engine": "connected",
+            "supported_categories_count": 7,
+            "total_products_indexed": 24
+          }
+        }
+      }
+    }
+  },
+  "search": {
+    "template": "templates/search.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Universal Flipkart Product & Specs Search Hub: Filter List & Grid view listings by keyword, category, discounted_only, bestseller_only, and min_rating with live Playwright fallback.",
+    "required_params": [],
+    "schema": {
+      "query": { "type": "string", "required": false, "description": "Product keyword (e.g. 'laptop', '5g smartphones')." },
+      "category": { "type": "string", "required": false, "description": "Category filter (e.g. 'Electronics', 'Smartphones')." },
+      "discounted_only": { "type": "boolean", "required": false, "description": "Return discounted products only." },
+      "bestseller_only": { "type": "boolean", "required": false, "description": "Return Bestseller items only." },
+      "min_rating": { "type": "number", "required": false, "description": "Minimum rating (e.g. 4.0)." },
+      "limit": { "type": "integer", "required": false, "description": "Maximum products to return (1-100, default: 10)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset (default: 0)." }
+    },
+    "sample_request": { "query": "HP", "limit": 10 },
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "result_type": "filtered_products",
+        "active_category": "Electronics",
+        "query": "HP",
+        "total_results": 1,
+        "results": [
+          {
+            "id": "f1a2b3c4d5e60718",
+            "pid": "COMH7G9EXAMPLE",
+            "title": "HP Omnibook 5 2k OLED Intel Core 5 (8 GB/512 GB SSD/Win 11)",
+            "price": "₹1,09,990",
+            "original_price": "₹1,29,990",
+            "discount": "15% off",
+            "rating": "4.8",
+            "ratings_count": "240",
+            "reviews_count": "28",
+            "highlights": "8 GB RAM | 512 GB SSD | Windows 11 Home",
+            "badges": "Bank Offer",
+            "category": "Electronics",
+            "url": "https://www.flipkart.com/hp-omnibook-5/p/itm12345?pid=COMH7G9EXAMPLE"
+          }
+        ]
+      }
+    }
+  },
+  "products": {
+    "template": "templates/products.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Direct High-Volume Flipkart Catalog Feed: Retrieve indexed listings with pagination and rating filters.",
+    "required_params": [],
+    "schema": {
+      "category": { "type": "string", "required": false, "description": "Category filter." },
+      "search": { "type": "string", "required": false, "description": "Full-text search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max items (1-500, default: 50)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset." }
+    },
+    "sample_request": { "limit": 20 },
+    "sample_response": { "status": "success", "count": 1, "limit": 20, "offset": 0, "data": [] }
+  },
+  "categories": {
+    "template": "templates/categories.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Flipkart Category & Filter Taxonomy Directory.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "success",
+      "total_categories": 7,
+      "categories": ["Audio & Earbuds", "Electronics", "Fashion & Footwear", "Home Appliances", "Smartphones", "Smartwatches", "Tablets & Accessories"]
+    }
+  },
+  "export": {
+    "template": "templates/export.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Multi-Format Data Exporter: Generate downloadable Excel spreadsheets (.xlsx), CSV with UTF-8 BOM, or JSON datasets.",
+    "required_params": [],
+    "schema": {
+      "format": { "type": "string", "required": false, "description": "File format: 'excel', 'csv', or 'json'." },
+      "search": { "type": "string", "required": false, "description": "Search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max rows to export (default: 100)." }
+    },
+    "sample_request": { "format": "excel", "limit": 50 },
+    "sample_response": { "status": "completed", "message": "Binary spreadsheet file (.xlsx) stream returned." }
+  },
+  "stats": {
+    "template": "templates/stats.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Live Metrics & Catalog Telemetry: Inspect indexed products, discounted counts, ratings, and streaming clients.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": { "status": "success", "data": { "total_products": 24, "active_websockets": 0, "scheduler_status": "Ready" } }
+  }
+}

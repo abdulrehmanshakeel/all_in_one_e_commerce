@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniCartRadar — Quark Combined Multi-Platform Intelligence</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>🛒 OmniCartRadar</h1>
+        <p class="subtitle">Unified 8-Platform E-Commerce Intelligence (Amazon, Walmart, AliExpress, Daraz, Flipkart, OLX, Alibaba, Etsy)</p>
+      </div>
+      <div class="stats-bar" id="stats-bar">
+        <span class="badge">Loading index...</span>
+      </div>
+    </header>
+
+    <section class="controls">
+      <select id="platform-filter">
+        <option value="All">All Platforms (8)</option>
+        <option value="Amazon">Amazon</option>
+        <option value="Walmart">Walmart</option>
+        <option value="AliExpress">AliExpress</option>
+        <option value="Daraz">Daraz</option>
+        <option value="Flipkart">Flipkart</option>
+        <option value="OLX">OLX</option>
+        <option value="Alibaba">Alibaba</option>
+        <option value="Etsy">Etsy</option>
+      </select>
+      <input type="text" id="search-input" placeholder="Search across all 8 marketplaces (e.g. HP, Lenovo, SSD, Watch)..." />
+      <button id="search-btn">Search Catalog</button>
+      <button id="export-excel-btn">Export Excel</button>
+      <button id="export-csv-btn">Export CSV</button>
+    </section>
+
+    <main id="results-grid" class="grid"></main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

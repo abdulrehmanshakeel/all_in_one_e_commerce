@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EtsyRadar — Real-Time Handmade, Vintage & Shop Stream</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ticker-wrapper">
+        <div class="ticker-badge">ETSY LIVE</div>
+        <div class="ticker-content" id="tickerContent">Waiting for live Etsy listing stream...</div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-icon">E</div>
+                <div>
+                    <h1>EtsyRadar <span class="badge-live">LIVE</span></h1>
+                    <p class="subtitle">Real-Time Etsy Shops, Pricing, Badges, Ratings & WebSocket Streaming</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="status-chip" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-label">Connecting...</span>
+                </div>
+                <button id="scrapeBtn" class="btn-primary" onclick="triggerScrape()">
+                    <span class="btn-text">Scrape Now</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="stats-row">
+            <div class="stat-card">
+                <div class="stat-title">Total Listings Indexed</div>
+                <div class="stat-value" id="statTotal">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Bestsellers</div>
+                <div class="stat-value" id="statBestsellers">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Live WebSocket Clients</div>
+                <div class="stat-value" id="statClients">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Engine Status</div>
+                <div class="stat-value text-accent" id="statCrawlerStatus">Ready</div>
+            </div>
+        </section>
+
+        <section class="controls-panel">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search Etsy handmade items, shops, vintage finds..." oninput="handleSearch()">
+            </div>
+
+            <div class="filter-group">
+                <label class="control-label">Category:</label>
+                <div class="pill-scroll" id="categoryFilters">
+                    <button class="filter-pill active" onclick="setCategoryFilter('all', this)">All Categories</button>
+                    <button class="filter-pill" onclick="setCategoryFilter('Handmade & Tech', this)">Handmade & Tech</button>
+                    <button class="filter-pill" onclick="setCategoryFilter('Vintage Finds', this)">Vintage Finds</button>
+                    <button class="filter-pill" onclick="setCategoryFilter('Jewelry & Rings', this)">Jewelry</button>
+                    <button class="filter-pill" onclick="setCategoryFilter('Home Decor', this)">Home Decor</button>
+                </div>
+            </div>
+        </section>
+
+        <main class="feed-section">
+            <div class="feed-header">
+                <h2>Indexed Etsy Catalog <span id="feedCount" class="feed-count">0 items</span></h2>
+                <div class="feed-actions">
+                    <button class="btn-secondary" onclick="loadListingsFromApi()">Refresh List</button>
+                </div>
+            </div>
+
+            <div class="news-grid" id="listingGrid">
+                <div class="loading-placeholder">Loading Etsy listing catalog...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

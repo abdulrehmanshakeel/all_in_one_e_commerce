@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "export",
+      "code": "import os, sqlite3\n\ndb_path = os.path.join(os.getcwd(), \"flipkart.db\")\nresults = []\nif os.path.exists(db_path):\n    conn = sqlite3.connect(db_path)\n    conn.row_factory = sqlite3.Row\n    results = [dict(r) for r in conn.execute(\"SELECT * FROM products ORDER BY scraped_at DESC LIMIT 50\").fetchall()]\n    conn.close()\nout_data = {\"status\": \"success\", \"count\": len(results), \"results\": results}\nextracted['export'] = out_data; extracted['message'] = 'Dataset exported successfully'\nresult = out_data\n"
+    }
+  ],
+  "return": [
+    "export"
+  ]
+}

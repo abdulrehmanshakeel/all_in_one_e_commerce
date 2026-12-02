@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "categories",
+      "code": "categories_data = {\n    'status': 'success',\n    'total_categories': 7,\n    'categories': [\n        'Electronics',\n        'Grocery & Snacks',\n        'Home & Kitchen',\n        'Video Games',\n        'Smart TVs & Audio',\n        'Toys & Games',\n        'Health & Personal Care'\n    ],\n    'category_keywords': {\n        'Electronics': 'laptops',\n        'Grocery & Snacks': 'coffee',\n        'Home & Kitchen': 'air fryer',\n        'Video Games': 'nintendo switch',\n        'Smart TVs & Audio': '4k tv',\n        'Toys & Games': 'lego',\n        'Health & Personal Care': 'vitamins'\n    }\n}\nextracted['categories'] = categories_data\nif isinstance(categories_data, dict):\n    for k, v in categories_data.items():\n        extracted[k] = v\nresult = categories_data\n"
+    }
+  ],
+  "return": [
+    "categories"
+  ]
+}

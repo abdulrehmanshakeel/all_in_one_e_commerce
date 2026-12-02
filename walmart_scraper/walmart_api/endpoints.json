@@ -1,0 +1,246 @@
+{
+    "health_check": {
+        "template": "templates/health_check.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "System Health & Cluster Diagnostics: Verifies connectivity with SQLite WAL storage, Walmart __NEXT_DATA__ & DOM parser engine, live broadcaster, and total indexed Walmart products.",
+        "required_params": [],
+        "schema": {},
+        "sample_request": {},
+        "sample_response": {
+            "status": "completed",
+            "extracted": {
+                "health": {
+                    "status": "healthy",
+                    "service": "Quark Walmart Marketplace & Retail Intelligence API",
+                    "version": "1.0.0",
+                    "timestamp": 1796212231,
+                    "gateway": "ok",
+                    "providers": {
+                        "database_sqlite_wal": "connected",
+                        "live_broadcaster": "connected",
+                        "playwright_walmart_engine": "ready",
+                        "supported_categories_count": 7,
+                        "total_products_indexed": 417
+                    },
+                    "supported_parameters": [
+                        "query",
+                        "category",
+                        "marketplace_only",
+                        "in_stock_only",
+                        "exclude_sponsored",
+                        "seller",
+                        "min_rating",
+                        "date",
+                        "format",
+                        "limit",
+                        "offset"
+                    ]
+                }
+            }
+        }
+    },
+    "search": {
+        "template": "templates/search.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "Universal Walmart Search & Marketplace Intelligence: Unified master endpoint for Walmart catalog discovery, category filtering, 3P marketplace seller isolation, stock checks, and sponsored listing filtering. Automatically rotates categories when queried without filters.",
+        "required_params": [],
+        "schema": {
+            "query": {
+                "type": "string",
+                "required": false,
+                "description": "Search keyword or model phrase across Walmart titles and sellers (e.g. 'laptops', 'air fryer', '4k tv')."
+            },
+            "category": {
+                "type": "string",
+                "required": false,
+                "description": "Retail category filter: 'Electronics', 'Grocery & Snacks', 'Home & Kitchen', 'Video Games', 'Smart TVs & Audio', 'Toys & Games', 'Health & Personal Care'."
+            },
+            "marketplace_only": {
+                "type": "boolean",
+                "required": false,
+                "description": "Filter strictly for third-party Walmart Marketplace sellers."
+            },
+            "in_stock_only": {
+                "type": "boolean",
+                "required": false,
+                "description": "Return only items currently marked In Stock."
+            },
+            "exclude_sponsored": {
+                "type": "boolean",
+                "required": false,
+                "description": "Exclude sponsored/ad placements."
+            },
+            "seller": {
+                "type": "string",
+                "required": false,
+                "description": "Filter by seller name substring."
+            },
+            "min_rating": {
+                "type": "number",
+                "required": false,
+                "description": "Minimum average star rating (e.g. 4.0)."
+            },
+            "date": {
+                "type": "string",
+                "required": false,
+                "description": "Filter products indexed on a specific date ('YYYY-MM-DD')."
+            },
+            "limit": {
+                "type": "integer",
+                "required": false,
+                "description": "Maximum number of products to return (1-100, default: 10)."
+            },
+            "offset": {
+                "type": "integer",
+                "required": false,
+                "description": "Offset index for paginated browsing (default: 0)."
+            }
+        },
+        "sample_request": {
+            "query": "laptops",
+            "category": "Electronics",
+            "limit": 10
+        },
+        "sample_response": {
+            "status": "completed",
+            "extracted": {
+                "result_type": "filtered_walmart_products",
+                "active_category": "Electronics",
+                "marketplace_only": false,
+                "query": "laptops",
+                "total_results": 1,
+                "results": [
+                    {
+                        "id": "a1b2c3d4e5f67890",
+                        "item_id": "5123456789",
+                        "title": "HP 15.6 inch Windows Touch Laptop Intel Core i5 16GB 512GB",
+                        "price": "$399.00",
+                        "original_price": "$549.00",
+                        "rating": 4.6,
+                        "reviews": 428,
+                        "seller": "Walmart.com",
+                        "is_marketplace": false,
+                        "availability": "In Stock",
+                        "fulfillment_badges": "Free shipping, arrives tomorrow",
+                        "sponsored": false,
+                        "category": "Electronics",
+                        "query_tag": "laptops",
+                        "url": "https://www.walmart.com/ip/5123456789",
+                        "image_url": null,
+                        "scraped_at": "2026-12-01 16:10:07"
+                    }
+                ]
+            }
+        }
+    },
+    "products": {
+        "template": "templates/products.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "Direct High-Volume Walmart Product Feed: Retrieve indexed Walmart products with pagination, category, marketplace 3P, seller, stock, and rating filters.",
+        "required_params": [],
+        "schema": {
+            "category": { "type": "string", "required": false, "description": "Category filter." },
+            "marketplace_only": { "type": "boolean", "required": false, "description": "Filter for 3P Marketplace sellers only." },
+            "in_stock_only": { "type": "boolean", "required": false, "description": "Filter for In Stock items only." },
+            "exclude_sponsored": { "type": "boolean", "required": false, "description": "Exclude sponsored listings." },
+            "search": { "type": "string", "required": false, "description": "Full-text search keyword." },
+            "date": { "type": "string", "required": false, "description": "Scraped date in 'YYYY-MM-DD'." },
+            "limit": { "type": "integer", "required": false, "description": "Number of products to fetch (1-500, default: 50)." },
+            "offset": { "type": "integer", "required": false, "description": "Pagination offset." }
+        },
+        "sample_request": {
+            "limit": 20
+        },
+        "sample_response": {
+            "status": "success",
+            "count": 1,
+            "limit": 50,
+            "offset": 0,
+            "data": [
+                {
+                    "id": "a1b2c3d4e5f67890",
+                    "item_id": "5123456789",
+                    "title": "HP 15.6 inch Windows Touch Laptop Intel Core i5 16GB 512GB",
+                    "price": "$399.00",
+                    "seller": "Walmart.com",
+                    "is_marketplace": false,
+                    "availability": "In Stock",
+                    "category": "Electronics",
+                    "url": "https://www.walmart.com/ip/5123456789"
+                }
+            ]
+        }
+    },
+    "categories": {
+        "template": "templates/categories.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "Walmart Retail Category Taxonomy: Returns metadata of all 7 configured Walmart retail categories and default discovery keywords.",
+        "required_params": [],
+        "schema": {},
+        "sample_request": {},
+        "sample_response": {
+            "status": "success",
+            "total_categories": 7,
+            "categories": [
+                "Electronics",
+                "Grocery & Snacks",
+                "Home & Kitchen",
+                "Video Games",
+                "Smart TVs & Audio",
+                "Toys & Games",
+                "Health & Personal Care"
+            ]
+        }
+    },
+    "export": {
+        "template": "templates/export.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "Multi-Format Data Exporter: Generate downloadable Excel spreadsheets (.xlsx with Walmart blue styling), CSV with UTF-8 BOM, or JSON files of filtered Walmart datasets.",
+        "required_params": [],
+        "schema": {
+            "format": { "type": "string", "required": false, "description": "File format: 'excel' (or 'xlsx'), 'csv', 'json'. Default is 'excel'." },
+            "category": { "type": "string", "required": false, "description": "Target category filter." },
+            "marketplace_only": { "type": "boolean", "required": false, "description": "Filter for 3P Marketplace sellers." },
+            "search": { "type": "string", "required": false, "description": "Search keyword." },
+            "date": { "type": "string", "required": false, "description": "Filter by date 'YYYY-MM-DD'." },
+            "limit": { "type": "integer", "required": false, "description": "Max rows to export (up to 2000, default: 200)." },
+            "filename": { "type": "string", "required": false, "description": "Custom file name." }
+        },
+        "sample_request": {
+            "format": "excel",
+            "limit": 100
+        },
+        "sample_response": {
+            "status": "completed",
+            "message": "Binary spreadsheet file (.xlsx) stream returned."
+        }
+    },
+    "stats": {
+        "template": "templates/stats.json",
+        "method": "GET",
+        "worker_type": "api",
+        "description": "Live Metrics & Catalog Telemetry: Inspect total Walmart products stored, per-category counts, 1P vs 3P seller distribution, and broadcaster client counts.",
+        "required_params": [],
+        "schema": {},
+        "sample_request": {},
+        "sample_response": {
+            "status": "success",
+            "data": {
+                "total_products": 417,
+                "categories": {
+                    "Electronics": 417
+                },
+                "marketplace_sellers_count": 182,
+                "walmart_direct_count": 235,
+                "last_scraped_at": "2026-12-01 16:10:07",
+                "active_websockets": 0,
+                "active_sse_clients": 0
+            }
+        }
+    }
+}

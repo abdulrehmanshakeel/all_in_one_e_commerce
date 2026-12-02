@@ -1,0 +1,47 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": { "type": "string" },
+      "item_id": { "type": "string" },
+      "title": { "type": "string" },
+      "price": { "type": "string" },
+      "original_price": { "type": "string" },
+      "rating": { "type": "number" },
+      "reviews": { "type": "integer" },
+      "seller": { "type": "string" },
+      "is_marketplace": { "type": "boolean" },
+      "availability": { "type": "string" },
+      "fulfillment_badges": { "type": "string" },
+      "sponsored": { "type": "boolean" },
+      "category": { "type": "string" },
+      "query_tag": { "type": "string" },
+      "url": { "type": "string" },
+      "image_url": { "type": "string" },
+      "scraped_at": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["item_id", "title", "price", "rating", "reviews", "seller", "availability", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "item_id": { "label": "Walmart Item ID" },
+          "title": { "label": "Product Title" },
+          "price": { "label": "Price" },
+          "rating": { "label": "Rating" },
+          "reviews": { "label": "Reviews" },
+          "seller": { "label": "Seller" },
+          "availability": { "label": "Availability" },
+          "url": { "label": "Product URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

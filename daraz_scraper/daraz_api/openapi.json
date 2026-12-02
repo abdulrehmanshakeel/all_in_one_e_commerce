@@ -1,0 +1,159 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Quark Daraz South Asia E-Commerce Intelligence API",
+    "description": "Enterprise-grade real-time Daraz.pk product, PKR pricing, discount, sold count, seller rating, and location intelligence API with Playwright XHR extraction, SQLite WAL caching, and multi-format exports.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "QuarkSol API Support",
+      "url": "https://quarksol.org",
+      "email": "support@quarksol.org"
+    },
+    "termsOfService": "https://quarksol.org/terms",
+    "license": {
+      "name": "Commercial API License",
+      "url": "https://quarksol.org/license"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://apistudio.quarksol.org/v2/services/ecommerce/daraz_api",
+      "description": "Production QuarkAPI Studio Gateway (RapidAPI Target URL)"
+    },
+    {
+      "url": "http://localhost:8080",
+      "description": "Local Development Server"
+    }
+  ],
+  "paths": {
+    "/health_check": {
+      "get": {
+        "tags": ["System"],
+        "summary": "System Health & Cluster Diagnostics",
+        "operationId": "health_check_get",
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HealthCheckResponse" } } } } }
+      },
+      "post": {
+        "tags": ["System"],
+        "summary": "System Health & Cluster Diagnostics (POST)",
+        "operationId": "health_check_post",
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HealthCheckResponse" } } } } }
+      }
+    },
+    "/search": {
+      "get": {
+        "tags": ["Product Intelligence"],
+        "summary": "Universal Daraz Product & Seller Search Hub",
+        "operationId": "search_products_get",
+        "parameters": [
+          { "name": "query", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "location", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "brand", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "in_stock_only", "in": "query", "required": false, "schema": { "type": "boolean", "default": false } },
+          { "name": "min_rating", "in": "query", "required": false, "schema": { "type": "number" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 10 } },
+          { "name": "offset", "in": "query", "required": false, "schema": { "type": "integer", "default": 0 } }
+        ],
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SearchResponse" } } } } }
+      },
+      "post": {
+        "tags": ["Product Intelligence"],
+        "summary": "Universal Daraz Product Search (POST)",
+        "operationId": "search_products_post",
+        "requestBody": { "required": false, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SearchRequestBody" } } } },
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SearchResponse" } } } } }
+      }
+    },
+    "/products": {
+      "get": {
+        "tags": ["Product Catalog"],
+        "summary": "Direct Paginated Daraz Catalog Feed",
+        "operationId": "get_products_feed",
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 50 } },
+          { "name": "offset", "in": "query", "required": false, "schema": { "type": "integer", "default": 0 } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "location", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductsFeedResponse" } } } } }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": ["Taxonomy"],
+        "summary": "Supported Daraz Categories & Seller Regions",
+        "operationId": "get_categories_taxonomy",
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CategoriesResponse" } } } } }
+      }
+    },
+    "/export": {
+      "get": {
+        "tags": ["Data Export"],
+        "summary": "Export Filtered Daraz Dataset (Excel, CSV, JSON)",
+        "operationId": "export_dataset",
+        "parameters": [
+          { "name": "format", "in": "query", "required": false, "schema": { "type": "string", "enum": ["excel", "xlsx", "csv", "json"], "default": "excel" } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "location", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 100 } }
+        ],
+        "responses": { "200": { "description": "Binary spreadsheet or data file download" } }
+      }
+    },
+    "/stats": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Live System Statistics & Telemetry",
+        "operationId": "get_live_stats",
+        "responses": { "200": { "description": "Successful Response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/StatsResponse" } } } } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthCheckResponse": { "type": "object", "properties": { "status": { "type": "string" }, "extracted": { "type": "object" } } },
+      "SearchRequestBody": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "example": "laptops" },
+          "category": { "type": "string", "example": "Electronics" },
+          "location": { "type": "string", "example": "Punjab" },
+          "brand": { "type": "string", "example": "HP" },
+          "in_stock_only": { "type": "boolean", "example": true },
+          "min_rating": { "type": "number", "example": 4.0 },
+          "limit": { "type": "integer", "example": 10 },
+          "offset": { "type": "integer", "example": 0 }
+        }
+      },
+      "DarazProduct": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "item_id": { "type": "string" },
+          "title": { "type": "string" },
+          "price": { "type": "string" },
+          "original_price": { "type": "string" },
+          "discount": { "type": "string" },
+          "sold": { "type": "string" },
+          "rating": { "type": "string" },
+          "reviews": { "type": "string" },
+          "seller": { "type": "string" },
+          "brand": { "type": "string" },
+          "location": { "type": "string" },
+          "in_stock": { "type": "string" },
+          "category": { "type": "string" },
+          "url": { "type": "string" },
+          "image_url": { "type": "string" },
+          "scraped_at": { "type": "string" }
+        }
+      },
+      "SearchResponse": { "type": "object", "properties": { "status": { "type": "string" }, "extracted": { "type": "object" } } },
+      "ProductsFeedResponse": { "type": "object", "properties": { "status": { "type": "string" }, "count": { "type": "integer" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/DarazProduct" } } } },
+      "CategoriesResponse": { "type": "object", "properties": { "status": { "type": "string" }, "total_categories": { "type": "integer" }, "categories": { "type": "array", "items": { "type": "string" } } } },
+      "StatsResponse": { "type": "object", "properties": { "status": { "type": "string" }, "data": { "type": "object" } } }
+    }
+  }
+}

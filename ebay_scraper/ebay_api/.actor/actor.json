@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "quark-ebay-marketplace-intelligence-api",
+  "title": "Quark eBay Marketplace & Seller Intelligence API",
+  "description": "Enterprise-grade real-time eBay.com listing, USD pricing, shipping, condition, buying format, watchers, and seller feedback intelligence API with SQLite WAL caching and Excel/CSV/JSON exports.",
+  "version": "1.0",
+  "dockerfilePath": "./Dockerfile",
+  "usesStandbyMode": true,
+  "webServerSchema": "./openapi.json",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

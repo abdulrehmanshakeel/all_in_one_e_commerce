@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "quark-walmart-marketplace-intelligence-api",
+  "title": "Quark Walmart Marketplace & Retail Intelligence API",
+  "description": "Enterprise-grade Walmart product intelligence, catalog search, marketplace seller analytics, pricing & rating tracker, and Excel/CSV/JSON export API.",
+  "version": "1.0",
+  "dockerfilePath": "./Dockerfile",
+  "usesStandbyMode": true,
+  "webServerSchema": "./openapi.json",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

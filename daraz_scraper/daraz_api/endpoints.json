@@ -1,0 +1,133 @@
+{
+  "health_check": {
+    "template": "templates/health_check.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "System Health & Cluster Diagnostics: Verifies connectivity with SQLite WAL storage, live Playwright/XHR Daraz extractor, and supported categories.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "health": {
+          "status": "healthy",
+          "service": "Quark Daraz South Asia E-Commerce Intelligence API",
+          "version": "1.0.0",
+          "timestamp": 1796210300,
+          "gateway": "ok",
+          "providers": {
+            "database_sqlite_wal": "connected",
+            "live_playwright_xhr_engine": "connected",
+            "supported_categories_count": 7,
+            "total_products_indexed": 500
+          }
+        }
+      }
+    }
+  },
+  "search": {
+    "template": "templates/search.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Universal Daraz Product & Seller Search Hub: Filter PKR listings by keyword, category, location, brand, in_stock_only, and min_rating with live Playwright XHR fallback.",
+    "required_params": [],
+    "schema": {
+      "query": { "type": "string", "required": false, "description": "Product keyword (e.g. 'laptops', 'chromebook')." },
+      "category": { "type": "string", "required": false, "description": "Category filter (e.g. 'Electronics', 'Mobile Phones')." },
+      "location": { "type": "string", "required": false, "description": "Seller location (e.g. 'Punjab', 'Sindh', 'Islamabad')." },
+      "brand": { "type": "string", "required": false, "description": "Brand name filter." },
+      "in_stock_only": { "type": "boolean", "required": false, "description": "Filter in-stock listings only." },
+      "min_rating": { "type": "number", "required": false, "description": "Minimum rating (e.g. 4.0)." },
+      "limit": { "type": "integer", "required": false, "description": "Maximum products to return (1-100, default: 10)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset (default: 0)." }
+    },
+    "sample_request": { "query": "laptop", "location": "Punjab", "limit": 10 },
+    "sample_response": {
+      "status": "completed",
+      "extracted": {
+        "result_type": "filtered_products",
+        "active_category": "Electronics",
+        "location_filter": "Punjab",
+        "query": "laptop",
+        "total_results": 1,
+        "results": [
+          {
+            "id": "c1d2e3f4a5b60718",
+            "item_id": "703680254",
+            "title": "Hp Chromebook G8 8th Gen 4Gb DDR4 Ram 8 Hour battery Backup",
+            "price": "Rs. 13,299",
+            "original_price": "Rs. 18,500",
+            "discount": "28% Off",
+            "sold": "867 sold",
+            "rating": "4.6",
+            "reviews": "257",
+            "seller": "LAPTOPI HUB",
+            "brand": "No Brand",
+            "location": "Punjab",
+            "in_stock": "Yes",
+            "category": "Electronics",
+            "url": "https://www.daraz.pk/products/hp-chromebook-g8-8th-gen-4gb-ddr4-8-2029-i703680254.html",
+            "image_url": "https://pk-live-21.slatic.net/kf/S98e7bb5c89ff49c68c5c7af04a22b796p.jpg",
+            "scraped_at": "2026-12-01 16:52:18"
+          }
+        ]
+      }
+    }
+  },
+  "products": {
+    "template": "templates/products.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Direct High-Volume Daraz Catalog Feed: Retrieve indexed listings with pagination and regional filters.",
+    "required_params": [],
+    "schema": {
+      "category": { "type": "string", "required": false, "description": "Product category filter." },
+      "location": { "type": "string", "required": false, "description": "Seller location filter." },
+      "search": { "type": "string", "required": false, "description": "Full-text search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max items (1-500, default: 50)." },
+      "offset": { "type": "integer", "required": false, "description": "Pagination offset." }
+    },
+    "sample_request": { "limit": 20 },
+    "sample_response": { "status": "success", "count": 1, "limit": 20, "offset": 0, "data": [] }
+  },
+  "categories": {
+    "template": "templates/categories.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Daraz Category & Region Directory: Returns supported categories, regions, and active query filters.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": {
+      "status": "success",
+      "total_categories": 7,
+      "categories": ["Audio & Headsets", "Computing & Accessories", "Electronics", "Fashion", "Health & Beauty", "Home Appliances", "Mobile Phones"],
+      "locations": ["Punjab", "Sindh", "Islamabad", "Khyber Pakhtunkhwa", "Overseas", "Balochistan"]
+    }
+  },
+  "export": {
+    "template": "templates/export.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Multi-Format Data Exporter: Generate downloadable Excel spreadsheets (.xlsx), CSV with UTF-8 BOM, or JSON datasets.",
+    "required_params": [],
+    "schema": {
+      "format": { "type": "string", "required": false, "description": "File format: 'excel', 'csv', or 'json'." },
+      "search": { "type": "string", "required": false, "description": "Search keyword." },
+      "limit": { "type": "integer", "required": false, "description": "Max rows to export (default: 100)." }
+    },
+    "sample_request": { "format": "excel", "limit": 50 },
+    "sample_response": { "status": "completed", "message": "Binary spreadsheet file (.xlsx) stream returned." }
+  },
+  "stats": {
+    "template": "templates/stats.json",
+    "method": "GET",
+    "worker_type": "api",
+    "description": "Live Metrics & Catalog Telemetry: Inspect indexed products, seller regions, stock counts, and streaming clients.",
+    "required_params": [],
+    "schema": {},
+    "sample_request": {},
+    "sample_response": { "status": "success", "data": { "total_products": 500, "active_websockets": 0, "scheduler_status": "Ready" } }
+  }
+}

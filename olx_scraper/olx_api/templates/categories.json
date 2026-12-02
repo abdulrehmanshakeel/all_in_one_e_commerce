@@ -1,0 +1,13 @@
+{
+  "url": "local://",
+  "steps": [
+    {
+      "action": "execute_python",
+      "key": "categories",
+      "code": "categories_data = {\n    'status': 'success',\n    'total_categories': 7,\n    'categories': ['Electronics & Computers', 'Furniture & Home', 'Jobs & Services', 'Mobile Phones', 'Motorcycles', 'Property & Houses', 'Vehicles & Cars'],\n    'category_keywords': {\n        'Electronics & Computers': 'laptops',\n        'Mobile Phones': 'iphone',\n        'Vehicles & Cars': 'cars',\n        'Motorcycles': 'bikes',\n        'Property & Houses': 'house for sale',\n        'Furniture & Home': 'sofa',\n        'Jobs & Services': 'developer jobs'\n    },\n    'cities': ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta']\n}\nextracted['categories'] = categories_data\nif isinstance(categories_data, dict):\n    for k, v in categories_data.items(): extracted[k] = v\nresult = categories_data\n"
+    }
+  ],
+  "return": [
+    "categories"
+  ]
+}

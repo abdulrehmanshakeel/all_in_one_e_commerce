@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "quark-flipkart-india-intelligence-api",
+  "title": "Quark Flipkart India E-Commerce Intelligence API",
+  "description": "Enterprise-grade real-time Flipkart.com product, INR pricing, discount, rating, ratings/reviews count, highlights, and offer badge intelligence API with SQLite WAL caching and Excel/CSV/JSON exports.",
+  "version": "1.0",
+  "dockerfilePath": "./Dockerfile",
+  "usesStandbyMode": true,
+  "webServerSchema": "./openapi.json",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Quark Combined Multi-Platform E-Commerce Intelligence API",
+    "description": "Enterprise-grade unified multi-platform e-commerce intelligence, cross-marketplace product search, price & seller benchmarking, and live streaming API covering Amazon, Walmart, AliExpress, Daraz, Flipkart, OLX, Alibaba, and Etsy with Excel/CSV/JSON exports.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "QuarkSol API Support",
+      "url": "https://quarksol.org",
+      "email": "support@quarksol.org"
+    },
+    "termsOfService": "https://quarksol.org/terms",
+    "license": {
+      "name": "Commercial API License",
+      "url": "https://quarksol.org/license"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://apistudio.quarksol.org/v2/services/ecommerce/combined_intelligence",
+      "description": "Production QuarkAPI Studio Gateway (RapidAPI Target URL)"
+    },
+    {
+      "url": "http://localhost:8000",
+      "description": "Local Development Server"
+    }
+  ],
+  "paths": {
+    "/health_check": {
+      "get": {
+        "tags": ["System"],
+        "summary": "System Health & Multi-Platform Cluster Diagnostics",
+        "description": "Verifies SQLite WAL database, live broadcaster, Playwright multi-platform engine, and indexed product counts across all 8 marketplaces.",
+        "operationId": "health_check_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthCheckResponse" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["System"],
+        "summary": "System Health & Cluster Diagnostics (POST)",
+        "description": "POST-compatible health check for marketplace monitor webhooks.",
+        "operationId": "health_check_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthCheckResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "tags": ["Combined Intelligence"],
+        "summary": "Universal Cross-Marketplace Search & Intelligence Hub",
+        "description": "Search normalized product listings across Amazon, Walmart, AliExpress, Daraz, Flipkart, OLX, Alibaba, and Etsy with platform, category, seller, location, rating, and date filters.",
+        "operationId": "search_combined_get",
+        "parameters": [
+          { "name": "query", "in": "query", "required": false, "description": "Keyword across product titles, sellers, platforms, and tags.", "schema": { "type": "string" } },
+          { "name": "platform", "in": "query", "required": false, "description": "Platform filter ('Amazon', 'Walmart', 'AliExpress', 'Daraz', 'Flipkart', 'OLX', 'Alibaba', 'Etsy').", "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "required": false, "description": "Category filter.", "schema": { "type": "string" } },
+          { "name": "seller", "in": "query", "required": false, "description": "Filter by seller or brand name.", "schema": { "type": "string" } },
+          { "name": "location", "in": "query", "required": false, "description": "Filter by country or city.", "schema": { "type": "string" } },
+          { "name": "min_rating", "in": "query", "required": false, "description": "Minimum star rating.", "schema": { "type": "number" } },
+          { "name": "date", "in": "query", "required": false, "description": "Filter scraped date (YYYY-MM-DD).", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "required": false, "description": "Maximum items to return (1-200, default: 10).", "schema": { "type": "integer", "default": 10 } },
+          { "name": "offset", "in": "query", "required": false, "description": "Pagination offset.", "schema": { "type": "integer", "default": 0 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SearchResponse" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Combined Intelligence"],
+        "summary": "Universal Cross-Marketplace Search & Intelligence Hub (POST)",
+        "description": "POST endpoint accepting JSON body filters across all 8 marketplaces.",
+        "operationId": "search_combined_post",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SearchRequestBody" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SearchResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "tags": ["Unified Catalog Feed"],
+        "summary": "Direct Paginated Multi-Platform Product Feed",
+        "description": "Retrieve normalized product listings across all 8 e-commerce platforms.",
+        "operationId": "get_combined_products",
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 50 } },
+          { "name": "offset", "in": "query", "required": false, "schema": { "type": "integer", "default": 0 } },
+          { "name": "platform", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "date", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProductsFeedResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/platforms": {
+      "get": {
+        "tags": ["Taxonomy"],
+        "summary": "Supported Platforms & Categories Directory",
+        "description": "Returns metadata for all 8 supported platforms and 8 core retail categories.",
+        "operationId": "get_platforms_taxonomy",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PlatformsResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/export": {
+      "get": {
+        "tags": ["Data Export"],
+        "summary": "Export Filtered Multi-Platform Dataset (Excel, CSV, JSON)",
+        "description": "Generates styled Excel (.xlsx), UTF-8 BOM CSV, or JSON datasets.",
+        "operationId": "export_combined_dataset",
+        "parameters": [
+          { "name": "format", "in": "query", "required": false, "schema": { "type": "string", "enum": ["excel", "xlsx", "csv", "json"], "default": "excel" } },
+          { "name": "platform", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "date", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 200 } },
+          { "name": "filename", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Binary spreadsheet or data file download" }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Live Cross-Platform Index Statistics",
+        "description": "Returns total indexed products, per-platform breakdown, and active WebSocket/SSE client counts.",
+        "operationId": "get_combined_stats",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/StatsResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthCheckResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "completed" },
+          "extracted": {
+            "type": "object",
+            "properties": {
+              "health": {
+                "type": "object",
+                "properties": {
+                  "status": { "type": "string", "example": "healthy" },
+                  "service": { "type": "string", "example": "Quark Combined Multi-Platform E-Commerce Intelligence API" },
+                  "version": { "type": "string", "example": "1.0.0" },
+                  "timestamp": { "type": "integer", "example": 1796212752 },
+                  "gateway": { "type": "string", "example": "ok" },
+                  "providers": { "type": "object" },
+                  "supported_parameters": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        }
+      },
+      "SearchRequestBody": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "example": "laptops" },
+          "platform": { "type": "string", "example": "Amazon" },
+          "category": { "type": "string", "example": "Electronics" },
+          "limit": { "type": "integer", "example": 10 },
+          "offset": { "type": "integer", "example": 0 }
+        }
+      },
+      "UnifiedProduct": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "platform": { "type": "string", "example": "Amazon" },
+          "item_id": { "type": "string" },
+          "title": { "type": "string" },
+          "price": { "type": "string" },
+          "original_price": { "type": "string" },
+          "discount": { "type": "string" },
+          "rating": { "type": "string" },
+          "reviews": { "type": "string" },
+          "sales_or_moq": { "type": "string" },
+          "seller_or_brand": { "type": "string" },
+          "location": { "type": "string" },
+          "badges_or_specs": { "type": "string" },
+          "category": { "type": "string" },
+          "query_tag": { "type": "string" },
+          "url": { "type": "string" },
+          "image_url": { "type": "string" },
+          "scraped_at": { "type": "string" }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "completed" },
+          "extracted": {
+            "type": "object",
+            "properties": {
+              "result_type": { "type": "string", "example": "filtered_multiplatform_products" },
+              "active_platform": { "type": "string", "example": "All Platforms" },
+              "active_category": { "type": "string", "example": "All Categories" },
+              "query": { "type": "string", "nullable": true },
+              "total_results": { "type": "integer" },
+              "results": { "type": "array", "items": { "$ref": "#/components/schemas/UnifiedProduct" } }
+            }
+          }
+        }
+      },
+      "ProductsFeedResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "success" },
+          "count": { "type": "integer" },
+          "limit": { "type": "integer" },
+          "offset": { "type": "integer" },
+          "data": { "type": "array", "items": { "$ref": "#/components/schemas/UnifiedProduct" } }
+        }
+      },
+      "PlatformsResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "success" },
+          "total_platforms": { "type": "integer", "example": 8 },
+          "platforms": { "type": "array", "items": { "type": "string" } },
+          "total_categories": { "type": "integer", "example": 8 },
+          "categories": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "StatsResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "success" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "total_products": { "type": "integer", "example": 4648 },
+              "platforms": { "type": "object" },
+              "categories": { "type": "object" },
+              "platform_count": { "type": "integer", "example": 8 },
+              "last_scraped_at": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

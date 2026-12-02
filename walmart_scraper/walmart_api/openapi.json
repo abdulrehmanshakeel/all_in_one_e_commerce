@@ -1,0 +1,330 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Quark Walmart Marketplace & Retail Intelligence API",
+    "description": "Enterprise-grade Walmart retail intelligence, product catalog search, 3P marketplace seller analytics, pricing & rating tracker, and Excel/CSV/JSON export API backed by Playwright/HTML extraction and WAL SQLite indexing.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "QuarkSol API Support",
+      "url": "https://quarksol.org",
+      "email": "support@quarksol.org"
+    },
+    "termsOfService": "https://quarksol.org/terms",
+    "license": {
+      "name": "Commercial API License",
+      "url": "https://quarksol.org/license"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://apistudio.quarksol.org/v2/services/ecommerce/walmart_intelligence",
+      "description": "Production QuarkAPI Studio Gateway (RapidAPI Target URL)"
+    },
+    {
+      "url": "http://localhost:8000",
+      "description": "Local Development Server"
+    }
+  ],
+  "paths": {
+    "/health_check": {
+      "get": {
+        "tags": ["System"],
+        "summary": "System Health & Cluster Diagnostics",
+        "description": "Verifies Walmart scraper engine, SQLite WAL database, live broadcaster, and indexed product count.",
+        "operationId": "health_check_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthCheckResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["System"],
+        "summary": "System Health & Cluster Diagnostics (POST)",
+        "description": "POST-compatible health check for automated marketplace monitor webhooks.",
+        "operationId": "health_check_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthCheckResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "tags": ["Walmart Intelligence"],
+        "summary": "Universal Walmart Search & Marketplace Intelligence Hub",
+        "description": "Universal master search endpoint supporting Walmart keyword queries, category filters, marketplace 3P filtering, stock filtering, sponsored ad exclusion, and live Playwright fallback.",
+        "operationId": "search_walmart_get",
+        "parameters": [
+          { "name": "query", "in": "query", "required": false, "description": "Search keyword across product titles, sellers, and tags.", "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "required": false, "description": "Retail category ('Electronics', 'Grocery & Snacks', 'Home & Kitchen', 'Video Games', 'Smart TVs & Audio', 'Toys & Games', 'Health & Personal Care').", "schema": { "type": "string" } },
+          { "name": "marketplace_only", "in": "query", "required": false, "description": "Filter strictly for third-party Walmart Marketplace sellers.", "schema": { "type": "boolean", "default": false } },
+          { "name": "in_stock_only", "in": "query", "required": false, "description": "Return only In Stock products.", "schema": { "type": "boolean", "default": false } },
+          { "name": "exclude_sponsored", "in": "query", "required": false, "description": "Exclude sponsored listings.", "schema": { "type": "boolean", "default": false } },
+          { "name": "seller", "in": "query", "required": false, "description": "Filter by seller name.", "schema": { "type": "string" } },
+          { "name": "min_rating", "in": "query", "required": false, "description": "Minimum star rating filter.", "schema": { "type": "number" } },
+          { "name": "date", "in": "query", "required": false, "description": "Filter scraped date (YYYY-MM-DD).", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "required": false, "description": "Maximum items to return (1-100, default: 10).", "schema": { "type": "integer", "default": 10 } },
+          { "name": "offset", "in": "query", "required": false, "description": "Pagination offset.", "schema": { "type": "integer", "default": 0 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SearchResponse" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Walmart Intelligence"],
+        "summary": "Universal Walmart Search & Marketplace Intelligence Hub (POST)",
+        "description": "POST endpoint accepting JSON body parameters for automated retail intelligence workflows.",
+        "operationId": "search_walmart_post",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SearchRequestBody" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SearchResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "tags": ["Catalog Feed"],
+        "summary": "Direct Paginated Walmart Product Feed",
+        "description": "Retrieve high-volume Walmart product records with category, marketplace 3P, seller, stock, and rating filters.",
+        "operationId": "get_products_feed",
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 50 } },
+          { "name": "offset", "in": "query", "required": false, "schema": { "type": "integer", "default": 0 } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "marketplace_only", "in": "query", "required": false, "schema": { "type": "boolean", "default": false } },
+          { "name": "in_stock_only", "in": "query", "required": false, "schema": { "type": "boolean", "default": false } },
+          { "name": "exclude_sponsored", "in": "query", "required": false, "schema": { "type": "boolean", "default": false } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "date", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProductsFeedResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": ["Taxonomy"],
+        "summary": "Supported Walmart Retail Categories Directory",
+        "description": "Returns all configured Walmart retail category mappings and catalog keywords.",
+        "operationId": "get_categories_taxonomy",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CategoriesResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/export": {
+      "get": {
+        "tags": ["Data Export"],
+        "summary": "Export Filtered Walmart Dataset (Excel, CSV, JSON)",
+        "description": "Generates downloadable Excel spreadsheets (.xlsx), CSV, or JSON datasets.",
+        "operationId": "export_walmart_dataset",
+        "parameters": [
+          { "name": "format", "in": "query", "required": false, "description": "File format: 'excel' (or 'xlsx'), 'csv', 'json'.", "schema": { "type": "string", "enum": ["excel", "xlsx", "csv", "json"], "default": "excel" } },
+          { "name": "category", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "marketplace_only", "in": "query", "required": false, "schema": { "type": "boolean", "default": false } },
+          { "name": "search", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "date", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 200 } },
+          { "name": "filename", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Binary spreadsheet or data file download"
+          }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Live System Statistics & Catalog Telemetry",
+        "description": "Provides real-time product counts grouped by category, marketplace vs 1P seller breakdown, and broadcaster metrics.",
+        "operationId": "get_walmart_stats",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/StatsResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthCheckResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "completed" },
+          "extracted": {
+            "type": "object",
+            "properties": {
+              "health": {
+                "type": "object",
+                "properties": {
+                  "status": { "type": "string", "example": "healthy" },
+                  "service": { "type": "string", "example": "Quark Walmart Marketplace & Retail Intelligence API" },
+                  "version": { "type": "string", "example": "1.0.0" },
+                  "timestamp": { "type": "integer", "example": 1796212231 },
+                  "gateway": { "type": "string", "example": "ok" },
+                  "providers": { "type": "object" },
+                  "supported_parameters": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        }
+      },
+      "SearchRequestBody": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "example": "laptops" },
+          "category": { "type": "string", "example": "Electronics" },
+          "marketplace_only": { "type": "boolean", "example": false },
+          "in_stock_only": { "type": "boolean", "example": false },
+          "exclude_sponsored": { "type": "boolean", "example": false },
+          "date": { "type": "string", "example": "" },
+          "limit": { "type": "integer", "example": 10 },
+          "offset": { "type": "integer", "example": 0 }
+        }
+      },
+      "WalmartProduct": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "a1b2c3d4e5f67890" },
+          "item_id": { "type": "string", "example": "5123456789" },
+          "title": { "type": "string", "example": "HP 15.6 inch Windows Touch Laptop Intel Core i5 16GB 512GB" },
+          "price": { "type": "string", "example": "$399.00" },
+          "original_price": { "type": "string", "example": "$549.00" },
+          "rating": { "type": "number", "example": 4.6 },
+          "reviews": { "type": "integer", "example": 428 },
+          "seller": { "type": "string", "example": "Walmart.com" },
+          "is_marketplace": { "type": "boolean", "example": false },
+          "availability": { "type": "string", "example": "In Stock" },
+          "fulfillment_badges": { "type": "string", "example": "Free shipping, arrives tomorrow" },
+          "sponsored": { "type": "boolean", "example": false },
+          "category": { "type": "string", "example": "Electronics" },
+          "query_tag": { "type": "string", "example": "laptops" },
+          "url": { "type": "string", "example": "https://www.walmart.com/ip/5123456789" },
+          "image_url": { "type": "string", "nullable": true },
+          "scraped_at": { "type": "string", "example": "2026-12-01 16:10:07" }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "completed" },
+          "extracted": {
+            "type": "object",
+            "properties": {
+              "result_type": { "type": "string", "example": "filtered_walmart_products" },
+              "active_category": { "type": "string", "example": "Electronics" },
+              "marketplace_only": { "type": "boolean", "example": false },
+              "query": { "type": "string", "nullable": true, "example": "laptops" },
+              "total_results": { "type": "integer", "example": 10 },
+              "results": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/WalmartProduct" }
+              }
+            }
+          }
+        }
+      },
+      "ProductsFeedResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "success" },
+          "count": { "type": "integer", "example": 20 },
+          "limit": { "type": "integer", "example": 50 },
+          "offset": { "type": "integer", "example": 0 },
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/WalmartProduct" }
+          }
+        }
+      },
+      "CategoriesResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "success" },
+          "total_categories": { "type": "integer", "example": 7 },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "category_keywords": { "type": "object" }
+        }
+      },
+      "StatsResponse": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "example": "success" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "total_products": { "type": "integer", "example": 417 },
+              "categories": { "type": "object" },
+              "marketplace_sellers_count": { "type": "integer", "example": 182 },
+              "walmart_direct_count": { "type": "integer", "example": 235 },
+              "last_scraped_at": { "type": "string", "example": "2026-12-01 16:10:07" },
+              "active_websockets": { "type": "integer", "example": 0 },
+              "active_sse_clients": { "type": "integer", "example": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
